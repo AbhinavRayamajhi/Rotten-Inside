@@ -4,6 +4,9 @@ extends State
 func _enter() -> void:
 	entity.is_double_jump_available = false
 	entity.velocity.y = entity.JUMP_VELOCITY
+
+
+func _update() -> void:
 	entity.animation_player.play("jump")
 
 

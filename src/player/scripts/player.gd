@@ -6,9 +6,6 @@ extends CharacterBody2D
 
 
 const SPEED : float = 450.0
-const ACCELERATION : float = 3000.0
-const DECELERATION : float = 3000.0
-
 const JUMP_VELOCITY : float = -800.0
 
 const DASH_SPEED : float = 1300.0
@@ -58,9 +55,10 @@ func handle_horizontal_movement(delta : float) -> void:
 		if is_on_floor():
 			velocity.x = input_direction * SPEED
 		else:
-			velocity.x = move_toward(velocity.x, input_direction * SPEED, ACCELERATION * delta)
+			velocity.x = move_toward(velocity.x, input_direction * SPEED, Constants.ACCELERATION * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, DECELERATION * delta)
+		velocity.x = move_toward(velocity.x, 0, Constants.DECELERATION * delta)
+		
 	if facing_direction < 0:
 		sprite_2d.flip_h = true
 		sprite_2d.offset.x = -BODY_OFFSET_X # Sprite has a gap on the right so needs fixed

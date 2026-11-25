@@ -5,6 +5,9 @@ func _enter() -> void:
 	entity.dash_timer = entity.DASH_DURATION
 	entity.dash_cooldown_timer = entity.DASH_COOLDOWN
 	entity.is_dash_available = false
+
+
+func _update() -> void:
 	entity.animation_player.play("dash")
 
 

@@ -1,7 +1,7 @@
 extends State
 
 
-func _enter() -> void:
+func _update() -> void:
 	entity.animation_player.play("fall")
 
 
