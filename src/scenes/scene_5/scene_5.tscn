@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bcaak6q4yo4dw" path="res://src/transistions/transition.tscn" id="3_ip5fx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fjviu"]
-size = Vector2(1442, 1730)
+size = Vector2(1407.5, 1546)
 
 [node name="Scene5" type="Node2D" unique_id=2006998429]
 
@@ -23,13 +23,13 @@ tile_set = ExtResource("2_ip5fx")
 position = Vector2(98, 111)
 
 [node name="from_scene_2" type="Marker2D" parent="Spawns" unique_id=1983231983]
-position = Vector2(-88, 1433)
+position = Vector2(-83, 1460)
 
 [node name="Transitions" type="Node2D" parent="." unique_id=1373812312]
 
 [node name="to_scene_3" parent="Transitions" unique_id=142645661 instance=ExtResource("3_ip5fx")]
 position = Vector2(191, 35)
-to_scene_path = "C:/Users/abhin/OneDrive/Desktop/Godot/Rotten-Inside/src/scenes/scene_3/scene_3.tscn"
+to_scene_path = "res://src/scenes/scene_3/scene_3.tscn"
 to_scene_spawn = "from_scene_5"
 end_point = Vector2(-192, 0)
 
@@ -46,5 +46,5 @@ collision_mask = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraLimits" unique_id=144110178]
-position = Vector2(592, 895)
+position = Vector2(576.25, 818)
 shape = SubResource("RectangleShape2D_fjviu")

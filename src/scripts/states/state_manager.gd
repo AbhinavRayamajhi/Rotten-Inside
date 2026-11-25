@@ -9,6 +9,10 @@ var states : Dictionary = {}
 
 
 func _ready() -> void:	
+	# Add children to the dictionary and connect their state change signals
+	for child in get_children():
+		states[child.name.to_lower()] = child
+		child.change_state.connect(on_state_change)
 	current_state._enter()
 
 

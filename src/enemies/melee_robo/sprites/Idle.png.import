@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0hxq8bhypk5e"
-path="res://.godot/imported/1_Industrial_Tileset_1.png-642d168ff2bd0bb00dffa67e89f50ac9.ctex"
+uid="uid://dnqq4cpkle2mb"
+path="res://.godot/imported/Idle.png-96994c6fc1a1443ac646ec26ba8730ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/player/1_Industrial_Tileset_1.png"
-dest_files=["res://.godot/imported/1_Industrial_Tileset_1.png-642d168ff2bd0bb00dffa67e89f50ac9.ctex"]
+source_file="res://src/enemies/melee_robo/sprites/Idle.png"
+dest_files=["res://.godot/imported/Idle.png-96994c6fc1a1443ac646ec26ba8730ea.ctex"]
 
 [params]
 

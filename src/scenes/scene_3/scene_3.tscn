@@ -35,7 +35,7 @@ end_point = Vector2(-192, 0)
 
 [node name="to_scene_5" parent="Transitions" unique_id=996735030 instance=ExtResource("2_s3mye")]
 position = Vector2(1120, 132)
-to_scene_path = "C:/Users/abhin/OneDrive/Desktop/Godot/Rotten-Inside/src/scenes/scene_5/scene_5.tscn"
+to_scene_path = "res://src/scenes/scene_5/scene_5.tscn"
 to_scene_spawn = "from_scene_3"
 end_point = Vector2(-194, 0)
 

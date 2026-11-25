@@ -11,11 +11,7 @@ const JUMP_VELOCITY : float = -800.0
 const DASH_SPEED : float = 1300.0
 const DASH_DURATION : float = 0.2
 const DASH_COOLDOWN : float = 0.8
-
-
 const WALL_KICK_SPEED : float = 450.0
-
-const BODY_OFFSET_X : float = 70.0
 
 
 var current_mode : Enums.Mode = Enums.Mode.MELEE
@@ -61,7 +57,5 @@ func handle_horizontal_movement(delta : float) -> void:
 		
 	if facing_direction < 0:
 		sprite_2d.flip_h = true
-		sprite_2d.offset.x = -BODY_OFFSET_X # Sprite has a gap on the right so needs fixed
 	else:
 		sprite_2d.flip_h = false
-		sprite_2d.offset.x = 0.0
