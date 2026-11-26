@@ -24,16 +24,10 @@ func _ready() -> void:
 		states[&"wall_slide"] = melee_wall_slide
 		states[&"melee_attack"] = melee_attack
 		states[&"hurt"] = hurt
+		
 	# Connect their state change signals
 	for state in states:
 		states[state].change_state.connect(on_state_change)
+		state.entity = entity
+		
 	current_state._enter()
-
-
-func _physics_process(delta: float) -> void:
-	entity.check_dash_cooldown(delta)
-	if entity.is_invincible:
-		entity.hurt_box.monitoring = false
-	else:
-		entity.hurt_box.monitoring = true
-	super._physics_process(delta)

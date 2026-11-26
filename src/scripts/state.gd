@@ -3,7 +3,7 @@ extends Node
 class_name State
 
 signal change_state(state : StringName)
-@export var entity : CharacterBody2D
+var entity : CharacterBody2D
 
 func _update() -> void:
 	pass

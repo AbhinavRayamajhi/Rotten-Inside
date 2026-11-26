@@ -28,6 +28,12 @@ func _ready() -> void:
 	current_health = current_stats.max_health
 
 
+func _physics_process(delta: float) -> void:
+	check_timers(delta)
+	hurt_box.set_deferred("monitoring", not is_invincible)
+
+
+# Signals
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	lose_health(area.damage)
 	state_manager.current_state.change_state.emit(&"hurt")

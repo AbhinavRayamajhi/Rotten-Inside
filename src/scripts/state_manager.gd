@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 class_name StateManager
 
@@ -13,6 +13,7 @@ func _ready() -> void:
 	for child in get_children():
 		states[child.name.to_lower()] = child
 		child.change_state.connect(on_state_change)
+		child.entity = entity
 	current_state._enter()
 
 

@@ -1,7 +1,8 @@
 extends Enemy
 
 @export var speed : float = 400.0
-@export var player : CharacterBody2D
+
+var player : CharacterBody2D
 
 
 func _ready() -> void:

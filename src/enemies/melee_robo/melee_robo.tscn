@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://f6mig7or4cal"]
 
-[ext_resource type="Script" uid="uid://dlf6vs2hf8dh3" path="res://src/enemies/melee_robo/scripts/state_manager.gd" id="1_4dcrk"]
-[ext_resource type="Script" uid="uid://d1vpkfp85x2q8" path="res://src/enemies/melee_robo/scripts/melee_robo.gd" id="1_7bf7t"]
+[ext_resource type="Script" uid="uid://dlf6vs2hf8dh3" path="res://src/enemies/melee_robo/melee_robo_state_manager.gd" id="1_4dcrk"]
+[ext_resource type="Script" uid="uid://d1vpkfp85x2q8" path="res://src/enemies/melee_robo/melee_robo.gd" id="1_7bf7t"]
 [ext_resource type="Texture2D" uid="uid://btu8x6ov1dt0n" path="res://src/enemies/melee_robo/sprites/Dead.png" id="2_24vg6"]
-[ext_resource type="Script" uid="uid://bocarqdd8nwjd" path="res://src/enemies/melee_robo/scripts/idle.gd" id="2_t6cqc"]
-[ext_resource type="Script" uid="uid://tasaotdrc2v1" path="res://src/enemies/melee_robo/scripts/chase.gd" id="6_24vg6"]
-[ext_resource type="Script" uid="uid://ckhnkh1kc7gbw" path="res://src/enemies/melee_robo/scripts/attack.gd" id="6_d5gcw"]
-[ext_resource type="Script" uid="uid://vf6fxv4k5gxb" path="res://src/enemies/melee_robo/scripts/hurt.gd" id="8_asjuk"]
+[ext_resource type="Script" uid="uid://bocarqdd8nwjd" path="res://src/enemies/melee_robo/states/idle.gd" id="2_t6cqc"]
+[ext_resource type="Script" uid="uid://tasaotdrc2v1" path="res://src/enemies/melee_robo/states/chase.gd" id="6_24vg6"]
+[ext_resource type="Script" uid="uid://ckhnkh1kc7gbw" path="res://src/enemies/melee_robo/states/attack.gd" id="6_d5gcw"]
+[ext_resource type="Script" uid="uid://vf6fxv4k5gxb" path="res://src/enemies/melee_robo/states/hurt.gd" id="8_asjuk"]
 
 [sub_resource type="Animation" id="Animation_t6cqc"]
 length = 0.001
@@ -176,20 +176,16 @@ script = ExtResource("1_4dcrk")
 entity = NodePath("..")
 current_state = NodePath("Idle")
 
-[node name="Idle" type="Node2D" parent="StateManager" unique_id=1314804073 node_paths=PackedStringArray("entity")]
+[node name="Idle" type="Node2D" parent="StateManager" unique_id=1314804073]
 script = ExtResource("2_t6cqc")
-entity = NodePath("../..")
 
-[node name="Chase" type="Node2D" parent="StateManager" unique_id=243034237 node_paths=PackedStringArray("entity")]
+[node name="Chase" type="Node2D" parent="StateManager" unique_id=243034237]
 script = ExtResource("6_24vg6")
-entity = NodePath("../..")
 
-[node name="Attack1" type="Node2D" parent="StateManager" unique_id=1070925447 node_paths=PackedStringArray("entity")]
+[node name="Attack1" type="Node2D" parent="StateManager" unique_id=1070925447]
 script = ExtResource("6_d5gcw")
-entity = NodePath("../..")
 
-[node name="Hurt" type="Node2D" parent="StateManager" unique_id=418538625 node_paths=PackedStringArray("entity")]
+[node name="Hurt" type="Node2D" parent="StateManager" unique_id=418538625]
 script = ExtResource("8_asjuk")
-entity = NodePath("../..")
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
