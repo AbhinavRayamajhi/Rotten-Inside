@@ -6,7 +6,7 @@ func _enter() -> void:
 
 
 func _update() -> void:
-	entity.animation_player.play("walk")
+	entity.animation_player.play("hurt")
 
 
 func _physics_update(delta: float) -> void:

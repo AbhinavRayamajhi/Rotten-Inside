@@ -17,7 +17,7 @@ func _physics_update(delta: float) -> void:
 	var input_dir : float = Input.get_axis("left", "right")
 	# If input direction is away from wall detach player
 	if input_dir and sign(input_dir) == sign(wall_normal.x):
-		entity.velocity.x = input_dir * entity.SPEED * 0.5
+		entity.velocity.x = input_dir * entity.current_stats.speed * 0.5
 		change_state.emit(&"fall")
 		return
 	# Otherwise we slightly stick the player to the wall
@@ -31,7 +31,7 @@ func _physics_update(delta: float) -> void:
 	
 	# Wall jump
 	if Input.is_action_just_pressed("jump"):
-		entity.velocity.x = wall_normal.x * entity.WALL_KICK_SPEED
+		entity.velocity.x = wall_normal.x * entity.current_stats.wall_kick_speed
 		change_state.emit(&"jump")
 		return
 	

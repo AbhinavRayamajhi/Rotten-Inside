@@ -3,7 +3,7 @@ extends State
 
 func _enter() -> void:
 	entity.is_double_jump_available = false
-	entity.velocity.y = entity.JUMP_VELOCITY
+	entity.velocity.y = entity.current_stats.jump_velocity
 
 
 func _update() -> void:
@@ -13,10 +13,18 @@ func _update() -> void:
 func _physics_update(delta: float) -> void:
 	entity.apply_gravity(delta, Enums.Gravity.REGULAR)
 	entity.handle_horizontal_movement(delta)
+	
 	# Dash
 	if Input.is_action_just_pressed("dash") and entity.is_dash_available:
 		change_state.emit(&"dash")
 		return
+	
+	# Attack
+	if Input.is_action_just_pressed("attack"):
+		if entity.current_mode == Enums.Mode.MELEE:
+			change_state.emit(&"melee_attack")
+		return
+	
 	# Fall
 	if not entity.is_on_floor() and entity.velocity.y >= 10:
 		change_state.emit(&"fall")

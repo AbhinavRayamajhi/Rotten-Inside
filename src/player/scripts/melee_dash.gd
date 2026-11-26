@@ -2,8 +2,8 @@ extends State
 
 
 func _enter() -> void:
-	entity.dash_timer = entity.DASH_DURATION
-	entity.dash_cooldown_timer = entity.DASH_COOLDOWN
+	entity.dash_timer = entity.current_stats.dash_duration
+	entity.dash_cooldown_timer = entity.current_stats.dash_cooldown
 	entity.is_dash_available = false
 
 
@@ -13,9 +13,10 @@ func _update() -> void:
 
 func _physics_update(delta: float) -> void:
 	# Keep dash the same velocity throughout the dash
-	entity.velocity.x = entity.facing_direction * entity.DASH_SPEED
+	entity.velocity.x = entity.facing_direction * entity.current_stats.dash_speed
 	entity.velocity.y = 0
 	entity.dash_timer -= delta
+	
 	# Only change state when dash is over
 	if entity.dash_timer <= 0:
 		if not entity.is_on_floor():

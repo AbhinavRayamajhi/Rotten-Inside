@@ -12,18 +12,28 @@ func _update() -> void:
 func _physics_update(delta: float) -> void:
 	entity.apply_gravity(delta, Enums.Gravity.REGULAR)
 	entity.handle_horizontal_movement(delta)
+	
 	# Jump
 	if Input.is_action_just_pressed("jump"):
 		change_state.emit(&"jump")
 		return
+	
 	# Dash
 	if Input.is_action_just_pressed("dash") and entity.is_dash_available:
 		change_state.emit(&"dash")
 		return
+	
+	# Attack
+	if Input.is_action_just_pressed("attack"):
+		if entity.current_mode == Enums.Mode.MELEE:
+			change_state.emit(&"melee_attack")
+		return
+	
 	# Fall
 	if not entity.is_on_floor():
 		change_state.emit(&"fall")
 		return
+	
 	# Idle
 	if entity.velocity.x == 0:
 		change_state.emit(&"idle")

@@ -8,6 +8,8 @@ extends StateManager
 @onready var melee_fall: State = $MeleeFall
 @onready var melee_dash: State = $MeleeDash
 @onready var melee_wall_slide: State = $MeleeWallSlide
+@onready var melee_attack: State = $MeleeAttack
+@onready var hurt: State = $Hurt
 
 
 func _ready() -> void:
@@ -20,6 +22,8 @@ func _ready() -> void:
 		states[&"fall"] = melee_fall
 		states[&"dash"] = melee_dash
 		states[&"wall_slide"] = melee_wall_slide
+		states[&"melee_attack"] = melee_attack
+		states[&"hurt"] = hurt
 	# Connect their state change signals
 	for state in states:
 		states[state].change_state.connect(on_state_change)
@@ -28,4 +32,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	entity.check_dash_cooldown(delta)
+	if entity.is_invincible:
+		entity.hurt_box.monitoring = false
+	else:
+		entity.hurt_box.monitoring = true
 	super._physics_process(delta)
