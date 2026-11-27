@@ -26,8 +26,8 @@ func _ready() -> void:
 		states[&"hurt"] = hurt
 		
 	# Connect their state change signals
-	for state in states:
-		states[state].change_state.connect(on_state_change)
+	for state in states.values():
+		state.change_state.connect(on_state_change)
 		state.entity = entity
 		
 	current_state._enter()

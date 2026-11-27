@@ -5,15 +5,18 @@ extends Node2D
 
 var current_room : Node2D
 var current_camera_limits : Rect2
+var player_death_spawn : Vector2 
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Events.scene_change_requested.connect(load_room)
+	Events.player_died.connect(player_respawn)
 	load_room("res://src/scenes/scene_1/scene_1.tscn", "new_game_spawn")
+	player_death_spawn = get_node("Scene1/Spawns/new_game_spawn").global_position
 
 
-func load_room(path : String, spawn : String):
+func load_room(path : String, spawn : String) -> void:
 	# Change out the old room for the new room
 	var new_room = load(path).instantiate()
 	self.add_child(new_room)
@@ -25,6 +28,7 @@ func load_room(path : String, spawn : String):
 	# Set player spawn based on room specified spawn
 	var player_spawn = new_room.get_node("Spawns/" + spawn)
 	player.global_position = player_spawn.global_position
+	player_death_spawn = player.global_position
 	
 	# Figure out the camera limits for the new room
 	# For easy debugging
@@ -38,3 +42,11 @@ func load_room(path : String, spawn : String):
 	current_camera_limits = collision_shape.global_transform * collision_shape.shape.get_rect()
 	camera.set_limits(current_camera_limits)
 	camera.set_target(player)
+
+
+func player_respawn() -> void:
+	player.global_position = player_death_spawn
+	player.current_health = player.current_stats.max_health
+	player.animation_player.play("RESET")
+	player.animation_player.advance(0)
+	camera.teleport()

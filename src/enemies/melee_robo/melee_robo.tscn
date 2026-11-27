@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dlf6vs2hf8dh3" path="res://src/enemies/melee_robo/melee_robo_state_manager.gd" id="1_4dcrk"]
 [ext_resource type="Script" uid="uid://d1vpkfp85x2q8" path="res://src/enemies/melee_robo/melee_robo.gd" id="1_7bf7t"]
-[ext_resource type="Texture2D" uid="uid://btu8x6ov1dt0n" path="res://src/enemies/melee_robo/sprites/Dead.png" id="2_24vg6"]
+[ext_resource type="Texture2D" uid="uid://bkqo3fkpika16" path="res://src/enemies/melee_robo/sprites/Attack_1.png" id="2_d5gcw"]
 [ext_resource type="Script" uid="uid://bocarqdd8nwjd" path="res://src/enemies/melee_robo/states/idle.gd" id="2_t6cqc"]
+[ext_resource type="Script" uid="uid://dkrw3lw1cpx87" path="res://src/enemies/melee_robo/damage.gd" id="3_g8wij"]
 [ext_resource type="Script" uid="uid://tasaotdrc2v1" path="res://src/enemies/melee_robo/states/chase.gd" id="6_24vg6"]
 [ext_resource type="Script" uid="uid://ckhnkh1kc7gbw" path="res://src/enemies/melee_robo/states/attack.gd" id="6_d5gcw"]
 [ext_resource type="Script" uid="uid://vf6fxv4k5gxb" path="res://src/enemies/melee_robo/states/hurt.gd" id="8_asjuk"]
@@ -34,6 +35,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackHitBox:monitorable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_g8wij"]
 resource_name = "attack_1"
@@ -49,6 +62,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [Rect2(8, 108, 210, 148), Rect2(264, 108, 210, 148), Rect2(520, 108, 210, 148), Rect2(776, 108, 210, 148)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AttackHitBox:monitorable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.70000005, 0.8000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="Animation" id="Animation_j5wiv"]
@@ -145,14 +170,20 @@ size = Vector2(72, 154)
 radius = 25.0
 height = 154.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1l4rv"]
+size = Vector2(43, 158)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khnel"]
+size = Vector2(126, 70)
+
 [node name="MeleeRobo" type="CharacterBody2D" unique_id=490521445 node_paths=PackedStringArray("sprite_2d", "animation_player")]
-collision_layer = 80
+collision_layer = 16
 script = ExtResource("1_7bf7t")
 sprite_2d = NodePath("Sprite2D")
 animation_player = NodePath("AnimationPlayer")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1259132812]
-texture = ExtResource("2_24vg6")
+texture = ExtResource("2_d5gcw")
 region_enabled = true
 region_rect = Rect2(46, 51, 36, 77)
 
@@ -161,7 +192,6 @@ libraries/ = SubResource("AnimationLibrary_luyfc")
 autoplay = &"idle"
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=1864326615]
-visible = false
 shape = SubResource("RectangleShape2D_t1gp5")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1793637043]
@@ -171,10 +201,29 @@ collision_mask = 8
 [node name="HurtCollision" type="CollisionShape2D" parent="HurtBox" unique_id=87811197]
 shape = SubResource("CapsuleShape2D_t1gp5")
 
+[node name="ContactHitBox" type="Area2D" parent="." unique_id=1347186209]
+collision_layer = 64
+collision_mask = 4
+script = ExtResource("3_g8wij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitBox" unique_id=1742538755]
+position = Vector2(-1.5, 0)
+shape = SubResource("RectangleShape2D_1l4rv")
+
+[node name="AttackHitBox" type="Area2D" parent="." unique_id=1683597262]
+collision_layer = 64
+collision_mask = 4
+monitorable = false
+script = ExtResource("3_g8wij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitBox" unique_id=781645326]
+position = Vector2(42, -22)
+shape = SubResource("RectangleShape2D_khnel")
+
 [node name="StateManager" type="Node2D" parent="." unique_id=2124382809 node_paths=PackedStringArray("entity", "current_state")]
 script = ExtResource("1_4dcrk")
 entity = NodePath("..")
-current_state = NodePath("Idle")
+current_state = NodePath("Attack1")
 
 [node name="Idle" type="Node2D" parent="StateManager" unique_id=1314804073]
 script = ExtResource("2_t6cqc")

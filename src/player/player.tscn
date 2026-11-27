@@ -14,6 +14,16 @@
 [ext_resource type="Script" uid="uid://b6y5gft08j3e1" path="res://src/player/states/melee_attack.gd" id="12_2smqc"]
 [ext_resource type="Script" uid="uid://ejjdi06a3ldr" path="res://src/player/states/hurt.gd" id="13_rl62b"]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t1gp5"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 350.0
+gravity = Vector3(0, 0, 0)
+scale_min = 7.0
+scale_max = 11.0
+color = Color(4.415934, 4.415934, 4.415934, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1gp5"]
 size = Vector2(84, 100)
 
@@ -38,6 +48,54 @@ tracks/1/path = NodePath("Pivot/HitBox:monitorable")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/Sprite2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pivot/DeathBurst:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -72,6 +130,58 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [Color(0.99696296, 0.59126616, 0.6189013, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hrerp"]
+resource_name = "death"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -48)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(4.415934, 4.415934, 4.415934, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/Sprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/DeathBurst:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_cwolq"]
@@ -125,6 +235,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_6bm8s"]
 resource_name = "melee_attack"
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -177,6 +288,7 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_8ydov"),
 &"dash": SubResource("Animation_rl62b"),
+&"death": SubResource("Animation_hrerp"),
 &"fall": SubResource("Animation_cwolq"),
 &"idle": SubResource("Animation_ylhto"),
 &"jump": SubResource("Animation_l271a"),
@@ -203,6 +315,14 @@ texture = ExtResource("2_l271a")
 region_enabled = true
 region_rect = Rect2(138, 3, 48, 129)
 
+[node name="DeathBurst" type="GPUParticles2D" parent="Pivot" unique_id=1886087943]
+emitting = false
+amount = 50
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_t1gp5")
+
 [node name="HitBox" type="Area2D" parent="Pivot" unique_id=2123262540]
 position = Vector2(9.12, 0)
 monitorable = false
@@ -215,14 +335,13 @@ shape = SubResource("RectangleShape2D_t1gp5")
 libraries/ = SubResource("AnimationLibrary_cwolq")
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=1696313281]
-visible = false
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_ab7mr")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1501865607]
-visible = false
 collision_layer = 4
 collision_mask = 64
+monitorable = false
 
 [node name="HurtCollision" type="CollisionShape2D" parent="HurtBox" unique_id=1794695012]
 shape = SubResource("CapsuleShape2D_1l4rv")

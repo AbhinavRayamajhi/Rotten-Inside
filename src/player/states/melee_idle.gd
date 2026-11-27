@@ -3,7 +3,6 @@ extends State
 
 func _enter() -> void:
 	entity.is_double_jump_available = true
-	entity.velocity.x = 0
 
 
 func _update() -> void:
@@ -12,6 +11,7 @@ func _update() -> void:
 
 func _physics_update(delta: float) -> void:
 	entity.apply_gravity(delta, Enums.Gravity.REGULAR)
+	entity.velocity.x = move_toward(entity.velocity.x, 0, Constants.DECELERATION * delta);
 	
 	# Jump
 	if Input.is_action_just_pressed("jump") and entity.is_on_floor():

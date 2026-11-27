@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var pivot: Node2D = $Pivot
+@onready var sprite_2d: Sprite2D = $Pivot/Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_manager: StateManager = $StateManager
 @onready var hurt_box: Area2D = $HurtBox
@@ -16,11 +17,15 @@ var current_gravity_mult : float = 1.0
 var facing_direction : float = 1.0
 var is_dash_available : bool = true # To avoid dash spam
 var is_double_jump_available : bool = true
+
 var is_invincible : bool = false
+var invincibility_timer : float = 0
+
+var knockback_direction : float = 1.0
+var knockback_force : float = 1000.0
 
 var dash_timer : float = 0
 var dash_cooldown_timer : float = 0
-var invincibility_timer : float = 0
 
 
 func _ready() -> void:
@@ -30,13 +35,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	check_timers(delta)
+	invincibility_flash_check()
 	hurt_box.set_deferred("monitoring", not is_invincible)
 
 
 # Signals
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	lose_health(area.damage)
+	var direction := (global_position - area.global_position).normalized();
+	apply_knockback(direction)
 	state_manager.current_state.change_state.emit(&"hurt")
+
 
 # Helpers
 func check_timers(delta : float) -> void:
@@ -69,7 +78,7 @@ func handle_horizontal_movement(delta : float) -> void:
 	if input_direction:
 		facing_direction = sign(input_direction)
 		if is_on_floor():
-			velocity.x = input_direction * current_stats.speed
+			velocity.x = move_toward(velocity.x, input_direction * current_stats.speed, Constants.ACCELERATION * delta)
 		else:
 			velocity.x = move_toward(velocity.x, input_direction * current_stats.speed, Constants.ACCELERATION * delta)
 	else:
@@ -80,6 +89,18 @@ func handle_horizontal_movement(delta : float) -> void:
 	else:
 		pivot.scale.x = 1
 
+
 func lose_health(damage : int) -> void:
 	current_health -= damage;
-	
+
+
+func invincibility_flash_check() -> void:
+	if  is_invincible:
+		var blink := int(invincibility_timer * 8.0) % 2 == 0
+		sprite_2d.modulate = Color(3.0, 3.0, 3.0, 1.0) if blink else Color.WHITE
+	else:
+		sprite_2d.modulate = Color.WHITE
+
+
+func apply_knockback(dir : Vector2) -> void:
+	velocity = (dir * knockback_force)
