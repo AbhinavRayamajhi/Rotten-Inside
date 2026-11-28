@@ -83,11 +83,9 @@ func handle_horizontal_movement(delta : float) -> void:
 			velocity.x = move_toward(velocity.x, input_direction * current_stats.speed, Constants.ACCELERATION * delta)
 	else:
 		velocity.x = move_toward(velocity.x, 0, Constants.DECELERATION * delta)
-		
-	if facing_direction < 0:
-		pivot.scale.x = -1
-	else:
-		pivot.scale.x = 1
+	
+	pivot.scale.x = facing_direction
+	
 
 
 func lose_health(damage : int) -> void:

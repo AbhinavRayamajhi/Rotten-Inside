@@ -2,31 +2,34 @@
 
 [ext_resource type="Script" uid="uid://dlf6vs2hf8dh3" path="res://src/enemies/melee_robo/melee_robo_state_manager.gd" id="1_4dcrk"]
 [ext_resource type="Script" uid="uid://d1vpkfp85x2q8" path="res://src/enemies/melee_robo/melee_robo.gd" id="1_7bf7t"]
-[ext_resource type="Texture2D" uid="uid://bkqo3fkpika16" path="res://src/enemies/melee_robo/sprites/Attack_1.png" id="2_d5gcw"]
+[ext_resource type="Texture2D" uid="uid://cgn0t1yvrys4" path="res://src/enemies/melee_robo/sprites/Hurt.png" id="2_d5gcw"]
 [ext_resource type="Script" uid="uid://bocarqdd8nwjd" path="res://src/enemies/melee_robo/states/idle.gd" id="2_t6cqc"]
 [ext_resource type="Script" uid="uid://dkrw3lw1cpx87" path="res://src/enemies/melee_robo/damage.gd" id="3_g8wij"]
 [ext_resource type="Script" uid="uid://tasaotdrc2v1" path="res://src/enemies/melee_robo/states/chase.gd" id="6_24vg6"]
 [ext_resource type="Script" uid="uid://ckhnkh1kc7gbw" path="res://src/enemies/melee_robo/states/attack.gd" id="6_d5gcw"]
 [ext_resource type="Script" uid="uid://vf6fxv4k5gxb" path="res://src/enemies/melee_robo/states/hurt.gd" id="8_asjuk"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khnel"]
+size = Vector2(129, 70)
+
 [sub_resource type="Animation" id="Animation_t6cqc"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(46, 51, 36, 77)]
+"values": [Rect2(0, 0, 256, 256)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/path = NodePath("Pivot/Sprite2D:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -38,7 +41,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AttackHitBox:monitorable")
+tracks/2/path = NodePath("Pivot/AttackHitBox:monitorable")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -47,26 +50,73 @@ tracks/2/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HurtBox:monitoring")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ContactHitBox:monitorable")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DeathBurst:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Pivot/Sprite2D:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_g8wij"]
 resource_name = "attack_1"
-loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.7, 0.8),
+"times": PackedFloat32Array(0, 0.26666668, 0.70000005, 0.8000001),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(8, 108, 210, 148), Rect2(264, 108, 210, 148), Rect2(520, 108, 210, 148), Rect2(776, 108, 210, 148)]
+"values": [Rect2(0, 0, 220, 256), Rect2(256, 0, 220, 256), Rect2(512, 0, 220, 256), Rect2(768, 0, 220, 256)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AttackHitBox:monitorable")
+tracks/1/path = NodePath("Pivot/AttackHitBox:monitorable")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -78,18 +128,66 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_j5wiv"]
 resource_name = "death"
-length = 0.8666667
+length = 1.5999999999999999
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6333333, 0.8666667),
+"times": PackedFloat32Array(0, 0.20000002, 0.40000004, 0.6333334, 0.8666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(59, 102, 140, 154), Rect2(315, 102, 140, 154), Rect2(571, 102, 140, 154), Rect2(827, 102, 140, 154), Rect2(1082, 102, 140, 154)]
+"values": [Rect2(0, 0, 244, 256), Rect2(256, 0, 244, 256), Rect2(512, 0, 244, 256), Rect2(768, 0, 244, 256), Rect2(1024, 0, 244, 256)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HurtBox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ContactHitBox:monitorable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathBurst:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.0666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/Sprite2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_asjuk"]
@@ -98,19 +196,19 @@ length = 0.75
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.7),
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.70000005),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(66, 102, 113, 154), Rect2(322, 102, 113, 154), Rect2(578, 102, 113, 154), Rect2(66, 102, 113, 154)]
+"values": [Rect2(0, 0, 232, 256), Rect2(256, 0, 232, 256), Rect2(512, 0, 232, 256), Rect2(0, 0, 232, 256)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/path = NodePath("Pivot/Sprite2D:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -126,14 +224,14 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.20000002, 0.40000004, 0.6, 0.8000001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(92, 102, 72, 154), Rect2(348, 102, 72, 154), Rect2(604, 102, 72, 154), Rect2(860, 102, 72, 154), Rect2(1116, 102, 72, 154)]
+"values": [Rect2(0, 0, 256, 256), Rect2(256, 0, 256, 256), Rect2(512, 0, 256, 256), Rect2(768, 0, 256, 256), Rect2(1024, 0, 256, 256)]
 }
 
 [sub_resource type="Animation" id="Animation_d5gcw"]
@@ -143,14 +241,14 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6, 0.70000005),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(93, 98, 72, 158), Rect2(349, 98, 72, 158), Rect2(605, 98, 72, 158), Rect2(861, 98, 72, 158), Rect2(1117, 98, 72, 158), Rect2(1373, 98, 72, 158), Rect2(1629, 98, 72, 158), Rect2(1885, 98, 72, 158)]
+"values": [Rect2(0, 0, 256, 256), Rect2(256, 0, 256, 256), Rect2(512, 0, 256, 256), Rect2(768, 0, 256, 256), Rect2(1024, 0, 256, 256), Rect2(1280, 0, 256, 256), Rect2(1536, 0, 256, 256), Rect2(1792, 0, 256, 256)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_luyfc"]
@@ -173,19 +271,42 @@ height = 154.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1l4rv"]
 size = Vector2(43, 158)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_khnel"]
-size = Vector2(126, 70)
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d5gcw"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 350.0
+gravity = Vector3(0, 0, 0)
+scale_min = 7.0
+scale_max = 11.0
+color = Color(4.415934, 4.415934, 4.415934, 1)
 
 [node name="MeleeRobo" type="CharacterBody2D" unique_id=490521445 node_paths=PackedStringArray("sprite_2d", "animation_player")]
 collision_layer = 16
 script = ExtResource("1_7bf7t")
-sprite_2d = NodePath("Sprite2D")
+sprite_2d = NodePath("Pivot/Sprite2D")
 animation_player = NodePath("AnimationPlayer")
+knockback_force = 1000.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1259132812]
+[node name="Pivot" type="Node2D" parent="." unique_id=1945630863]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1259132812]
+position = Vector2(0, -51)
 texture = ExtResource("2_d5gcw")
 region_enabled = true
-region_rect = Rect2(46, 51, 36, 77)
+region_rect = Rect2(0, 0, 256, 256)
+region_filter_clip_enabled = true
+
+[node name="AttackHitBox" type="Area2D" parent="Pivot" unique_id=1683597262]
+collision_layer = 64
+collision_mask = 4
+monitoring = false
+monitorable = false
+script = ExtResource("3_g8wij")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/AttackHitBox" unique_id=781645326]
+position = Vector2(43.5, -22)
+shape = SubResource("RectangleShape2D_khnel")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1127987044]
 libraries/ = SubResource("AnimationLibrary_luyfc")
@@ -197,6 +318,7 @@ shape = SubResource("RectangleShape2D_t1gp5")
 [node name="HurtBox" type="Area2D" parent="." unique_id=1793637043]
 collision_layer = 32
 collision_mask = 8
+monitorable = false
 
 [node name="HurtCollision" type="CollisionShape2D" parent="HurtBox" unique_id=87811197]
 shape = SubResource("CapsuleShape2D_t1gp5")
@@ -204,26 +326,17 @@ shape = SubResource("CapsuleShape2D_t1gp5")
 [node name="ContactHitBox" type="Area2D" parent="." unique_id=1347186209]
 collision_layer = 64
 collision_mask = 4
+monitoring = false
 script = ExtResource("3_g8wij")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitBox" unique_id=1742538755]
 position = Vector2(-1.5, 0)
 shape = SubResource("RectangleShape2D_1l4rv")
 
-[node name="AttackHitBox" type="Area2D" parent="." unique_id=1683597262]
-collision_layer = 64
-collision_mask = 4
-monitorable = false
-script = ExtResource("3_g8wij")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitBox" unique_id=781645326]
-position = Vector2(42, -22)
-shape = SubResource("RectangleShape2D_khnel")
-
 [node name="StateManager" type="Node2D" parent="." unique_id=2124382809 node_paths=PackedStringArray("entity", "current_state")]
 script = ExtResource("1_4dcrk")
 entity = NodePath("..")
-current_state = NodePath("Attack1")
+current_state = NodePath("Idle")
 
 [node name="Idle" type="Node2D" parent="StateManager" unique_id=1314804073]
 script = ExtResource("2_t6cqc")
@@ -236,5 +349,17 @@ script = ExtResource("6_d5gcw")
 
 [node name="Hurt" type="Node2D" parent="StateManager" unique_id=418538625]
 script = ExtResource("8_asjuk")
+
+[node name="DetectionRay" type="RayCast2D" parent="." unique_id=965264964]
+target_position = Vector2(117, 0)
+collision_mask = 3
+
+[node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=1169687541]
+emitting = false
+amount = 50
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_d5gcw")
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

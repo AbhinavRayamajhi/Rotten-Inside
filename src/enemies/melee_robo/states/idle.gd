@@ -13,3 +13,5 @@ func _update() -> void:
 func _physics_update(delta: float) -> void:
 	entity.apply_gravity(delta);
 	
+	if entity.can_see_player():
+		change_state.emit(&"chase")
