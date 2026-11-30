@@ -15,7 +15,8 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	Events.scene_change_requested.emit(to_scene_path, to_scene_spawn)
+	if body is Player:
+		Events.scene_change_requested.emit(to_scene_path, to_scene_spawn)
 
 
 func update_end_point() -> void:

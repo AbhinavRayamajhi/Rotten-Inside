@@ -11,7 +11,7 @@ func _physics_update(delta: float) -> void:
 	
 	# Double Jump
 	if Input.is_action_just_pressed("jump") and entity.is_double_jump_available:
-		change_state.emit(&"double_jump")
+		change_state.emit(&"doublejump")
 		return
 	
 	# Dash
@@ -22,12 +22,12 @@ func _physics_update(delta: float) -> void:
 	# Attack
 	if Input.is_action_just_pressed("attack"):
 		if entity.current_mode == Enums.Mode.MELEE:
-			change_state.emit(&"melee_attack")
+			change_state.emit(&"meleeattack")
 		return
 	
 	# Wall Slide
 	if entity.is_on_wall():
-		change_state.emit(&"wall_slide")
+		change_state.emit(&"wallslide")
 		return
 	
 	# Stop falling

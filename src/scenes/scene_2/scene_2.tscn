@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" uid="uid://ccy8enenc4n88" path="res://src/tiles/industrial_tile_set.tres" id="1_88vqn"]
 [ext_resource type="TileSet" uid="uid://ei1tyvjqi7pi" path="res://src/tiles/bg_tile_set.tres" id="1_gmfj6"]
 [ext_resource type="PackedScene" uid="uid://bcaak6q4yo4dw" path="res://src/transistions/transition.tscn" id="2_88vqn"]
+[ext_resource type="PackedScene" uid="uid://f6mig7or4cal" path="res://src/enemies/melee_robo/melee_robo.tscn" id="3_yjted"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_88vqn"]
 size = Vector2(1504, 1347)
@@ -30,6 +31,9 @@ position = Vector2(1454, -101)
 
 [node name="from_scene_4" type="Marker2D" parent="Spawns" unique_id=157532831]
 position = Vector2(544, -95)
+
+[node name="MeleeRobo" parent="Spawns" unique_id=490521445 instance=ExtResource("3_yjted")]
+position = Vector2(902, -108)
 
 [node name="Transitions" type="Node2D" parent="." unique_id=350575119]
 

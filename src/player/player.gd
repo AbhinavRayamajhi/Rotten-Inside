@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+class_name Player
+
 @onready var pivot: Node2D = $Pivot
 @onready var sprite_2d: Sprite2D = $Pivot/Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -80,7 +82,7 @@ func handle_horizontal_movement(delta : float) -> void:
 		if is_on_floor():
 			velocity.x = move_toward(velocity.x, input_direction * current_stats.speed, Constants.ACCELERATION * delta)
 		else:
-			velocity.x = move_toward(velocity.x, input_direction * current_stats.speed, Constants.ACCELERATION * delta)
+			velocity.x = move_toward(velocity.x, input_direction * current_stats.speed, Constants.AIR_ACCELERATION * delta)
 	else:
 		velocity.x = move_toward(velocity.x, 0, Constants.DECELERATION * delta)
 	

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://f6mig7or4cal"]
 
-[ext_resource type="Script" uid="uid://dlf6vs2hf8dh3" path="res://src/enemies/melee_robo/melee_robo_state_manager.gd" id="1_4dcrk"]
+[ext_resource type="Script" uid="uid://dlf6vs2hf8dh3" path="res://src/enemies/melee_robo/states/state_manager.gd" id="1_4dcrk"]
 [ext_resource type="Script" uid="uid://d1vpkfp85x2q8" path="res://src/enemies/melee_robo/melee_robo.gd" id="1_7bf7t"]
 [ext_resource type="Texture2D" uid="uid://cgn0t1yvrys4" path="res://src/enemies/melee_robo/sprites/Hurt.png" id="2_d5gcw"]
 [ext_resource type="Script" uid="uid://bocarqdd8nwjd" path="res://src/enemies/melee_robo/states/idle.gd" id="2_t6cqc"]
@@ -128,7 +128,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_j5wiv"]
 resource_name = "death"
-length = 1.5999999999999999
+length = 1.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -188,6 +188,18 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pivot/Sprite2D:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(5.912981, 5.912981, 5.912981, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_asjuk"]
@@ -281,12 +293,13 @@ scale_min = 7.0
 scale_max = 11.0
 color = Color(4.415934, 4.415934, 4.415934, 1)
 
-[node name="MeleeRobo" type="CharacterBody2D" unique_id=490521445 node_paths=PackedStringArray("sprite_2d", "animation_player")]
+[node name="MeleeRobo" type="CharacterBody2D" unique_id=490521445 node_paths=PackedStringArray("sprite_2d", "animation_player", "detection_ray", "state_manager")]
 collision_layer = 16
 script = ExtResource("1_7bf7t")
 sprite_2d = NodePath("Pivot/Sprite2D")
 animation_player = NodePath("AnimationPlayer")
-knockback_force = 1000.0
+detection_ray = NodePath("DetectionRay")
+state_manager = NodePath("StateManager")
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1945630863]
 

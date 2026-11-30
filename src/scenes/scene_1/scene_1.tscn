@@ -46,5 +46,5 @@ visible = false
 position = Vector2(1502, -367)
 shape = SubResource("RectangleShape2D_t1gp5")
 
-[node name="JumpingRobo" parent="." unique_id=490521445 instance=ExtResource("5_d243y")]
+[node name="MeleeRobo" parent="." unique_id=490521445 instance=ExtResource("5_d243y")]
 position = Vector2(1698, -142)

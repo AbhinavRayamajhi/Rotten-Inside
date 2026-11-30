@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bxna0m7nvp7p2"]
+
+[ext_resource type="Script" uid="uid://c7ps64mih3ywi" path="res://src/enemies/ranged_robo/ranged_robo.gd" id="1_htknl"]
+[ext_resource type="Texture2D" uid="uid://0tm8v0flm412" path="res://src/enemies/ranged_robo/ranged_robo.png" id="2_qw1di"]
+[ext_resource type="Script" uid="uid://7pmdo6g50w7i" path="res://src/enemies/ranged_robo/states/state_manager.gd" id="3_x335m"]
+[ext_resource type="Script" uid="uid://c76kjf1k8k8n5" path="res://src/enemies/ranged_robo/states/idle.gd" id="4_d8xgv"]
+[ext_resource type="Script" uid="uid://c3o3ctbrhvf5k" path="res://src/enemies/ranged_robo/tracking.gd" id="5_bfpqe"]
+[ext_resource type="Script" uid="uid://uf0xqu81j1dk" path="res://src/enemies/ranged_robo/states/attack.gd" id="6_u4lk5"]
+[ext_resource type="Script" uid="uid://btjjocpieei58" path="res://src/enemies/ranged_robo/states/hurt.gd" id="7_pv268"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t1gp5"]
+size = Vector2(74, 70)
+
+[node name="RangedRobo" type="CharacterBody2D" unique_id=311991424 node_paths=PackedStringArray("sprite_2d", "animation_player", "detection_ray", "state_manager")]
+script = ExtResource("1_htknl")
+track_time = 3.0
+sprite_2d = NodePath("Sprite2D")
+animation_player = NodePath("AnimationPlayer")
+detection_ray = NodePath("DetectionRay")
+state_manager = NodePath("StateManager")
+health = 600
+knockback_force = 1000.0
+detection_range = 1000.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1250711]
+texture = ExtResource("2_qw1di")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=1491725644]
+position = Vector2(7, -8)
+shape = SubResource("RectangleShape2D_t1gp5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1131336322]
+
+[node name="StateManager" type="Node" parent="." unique_id=473498546 node_paths=PackedStringArray("entity", "current_state")]
+script = ExtResource("3_x335m")
+entity = NodePath("..")
+current_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://ck6iwgh0yuky2"
+
+[node name="Idle" type="Node" parent="StateManager" unique_id=70692168]
+script = ExtResource("4_d8xgv")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
+
+[node name="Tracking" type="Node" parent="StateManager" unique_id=2088540765]
+script = ExtResource("5_bfpqe")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
+
+[node name="Attack" type="Node" parent="StateManager" unique_id=2083663093]
+script = ExtResource("6_u4lk5")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
+
+[node name="Hurt" type="Node" parent="StateManager" unique_id=1398187604]
+script = ExtResource("7_pv268")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
+
+[node name="DetectionRay" type="RayCast2D" parent="." unique_id=162638799]

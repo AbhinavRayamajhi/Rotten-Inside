@@ -3,15 +3,15 @@
 [ext_resource type="Script" uid="uid://d0ho82linr41d" path="res://src/player/player.gd" id="1_rxibo"]
 [ext_resource type="Texture2D" uid="uid://c862if86ngcfo" path="res://src/player/player_sprites.png" id="2_l271a"]
 [ext_resource type="Resource" uid="uid://xwwyncjms66p" path="res://src/player/stats/melee_stats.tres" id="2_ylhto"]
-[ext_resource type="Script" uid="uid://ckj3r2gwm0laf" path="res://src/player/player_state_manager.gd" id="3_l271a"]
-[ext_resource type="Script" uid="uid://bq1b0cas0fnig" path="res://src/player/states/melee_idle.gd" id="3_mf2ua"]
-[ext_resource type="Script" uid="uid://m0xerrg30d8w" path="res://src/player/states/melee_walk.gd" id="4_5f2sf"]
-[ext_resource type="Script" uid="uid://cvqi7hdj8fm3e" path="res://src/player/states/melee_jump.gd" id="4_244u8"]
-[ext_resource type="Script" uid="uid://1xb4hy2vd2m5" path="res://src/player/states/melee_double_jump.gd" id="6_jiejy"]
-[ext_resource type="Script" uid="uid://bx3lke8mmoc48" path="res://src/player/states/melee_fall.gd" id="7_x42xx"]
-[ext_resource type="Script" uid="uid://dovnihx4ce3f7" path="res://src/player/states/melee_dash.gd" id="8_l271a"]
-[ext_resource type="Script" uid="uid://b4n5c4y5rmi27" path="res://src/player/states/melee_wall_slide.gd" id="10_8ydov"]
-[ext_resource type="Script" uid="uid://b6y5gft08j3e1" path="res://src/player/states/melee_attack.gd" id="12_2smqc"]
+[ext_resource type="Script" uid="uid://ckj3r2gwm0laf" path="res://src/player/states/state_manager.gd" id="3_l271a"]
+[ext_resource type="Script" uid="uid://bq1b0cas0fnig" path="res://src/player/states/idle.gd" id="3_mf2ua"]
+[ext_resource type="Script" uid="uid://m0xerrg30d8w" path="res://src/player/states/walk.gd" id="4_5f2sf"]
+[ext_resource type="Script" uid="uid://cvqi7hdj8fm3e" path="res://src/player/states/jump.gd" id="4_244u8"]
+[ext_resource type="Script" uid="uid://1xb4hy2vd2m5" path="res://src/player/states/double_jump.gd" id="6_jiejy"]
+[ext_resource type="Script" uid="uid://bx3lke8mmoc48" path="res://src/player/states/fall.gd" id="7_x42xx"]
+[ext_resource type="Script" uid="uid://dovnihx4ce3f7" path="res://src/player/states/dash.gd" id="8_l271a"]
+[ext_resource type="Script" uid="uid://b4n5c4y5rmi27" path="res://src/player/states/wall_slide.gd" id="10_8ydov"]
+[ext_resource type="Script" uid="uid://b6y5gft08j3e1" path="res://src/player/states/attack.gd" id="12_2smqc"]
 [ext_resource type="Script" uid="uid://ejjdi06a3ldr" path="res://src/player/states/hurt.gd" id="13_rl62b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1gp5"]
@@ -376,27 +376,27 @@ shape = SubResource("CapsuleShape2D_1l4rv")
 [node name="StateManager" type="Node2D" parent="." unique_id=485902277 node_paths=PackedStringArray("entity", "current_state")]
 script = ExtResource("3_l271a")
 entity = NodePath("..")
-current_state = NodePath("MeleeIdle")
+current_state = NodePath("Idle")
 
-[node name="MeleeIdle" type="Node2D" parent="StateManager" unique_id=937463723]
+[node name="Idle" type="Node2D" parent="StateManager" unique_id=937463723]
 script = ExtResource("3_mf2ua")
 
-[node name="MeleeWalk" type="Node2D" parent="StateManager" unique_id=1421467380]
+[node name="Walk" type="Node2D" parent="StateManager" unique_id=1421467380]
 script = ExtResource("4_5f2sf")
 
-[node name="MeleeJump" type="Node2D" parent="StateManager" unique_id=1880575980]
+[node name="Jump" type="Node2D" parent="StateManager" unique_id=1880575980]
 script = ExtResource("4_244u8")
 
-[node name="MeleeDoubleJump" type="Node2D" parent="StateManager" unique_id=1637276355]
+[node name="DoubleJump" type="Node2D" parent="StateManager" unique_id=1637276355]
 script = ExtResource("6_jiejy")
 
-[node name="MeleeFall" type="Node2D" parent="StateManager" unique_id=1882570410]
+[node name="Fall" type="Node2D" parent="StateManager" unique_id=1882570410]
 script = ExtResource("7_x42xx")
 
-[node name="MeleeDash" type="Node2D" parent="StateManager" unique_id=554597665]
+[node name="Dash" type="Node2D" parent="StateManager" unique_id=554597665]
 script = ExtResource("8_l271a")
 
-[node name="MeleeWallSlide" type="Node2D" parent="StateManager" unique_id=839757781]
+[node name="WallSlide" type="Node2D" parent="StateManager" unique_id=839757781]
 script = ExtResource("10_8ydov")
 
 [node name="MeleeAttack" type="Node2D" parent="StateManager" unique_id=1426048643]
