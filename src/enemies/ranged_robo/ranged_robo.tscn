@@ -7,11 +7,67 @@
 [ext_resource type="Script" uid="uid://c3o3ctbrhvf5k" path="res://src/enemies/ranged_robo/tracking.gd" id="5_bfpqe"]
 [ext_resource type="Script" uid="uid://uf0xqu81j1dk" path="res://src/enemies/ranged_robo/states/attack.gd" id="6_u4lk5"]
 [ext_resource type="Script" uid="uid://btjjocpieei58" path="res://src/enemies/ranged_robo/states/hurt.gd" id="7_pv268"]
+[ext_resource type="Script" uid="uid://bg4p2nkipwi16" path="res://src/enemies/ranged_robo/detection_ray.gd" id="8_x335m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1gp5"]
-size = Vector2(74, 70)
+size = Vector2(90, 88)
+
+[sub_resource type="Animation" id="Animation_nglop"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 96, 96)]
+}
+
+[sub_resource type="Animation" id="Animation_x335m"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 384, 96, 96), Rect2(96, 384, 96, 96), Rect2(192, 384, 96, 96), Rect2(288, 384, 96, 96), Rect2(384, 384, 96, 96), Rect2(480, 384, 96, 96)]
+}
+
+[sub_resource type="Animation" id="Animation_d8xgv"]
+resource_name = "tracking"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(192, 0, 96, 96)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d8xgv"]
+_data = {
+&"RESET": SubResource("Animation_nglop"),
+&"idle": SubResource("Animation_x335m"),
+&"tracking": SubResource("Animation_d8xgv")
+}
 
 [node name="RangedRobo" type="CharacterBody2D" unique_id=311991424 node_paths=PackedStringArray("sprite_2d", "animation_player", "detection_ray", "state_manager")]
+collision_layer = 16
 script = ExtResource("1_htknl")
 track_time = 3.0
 sprite_2d = NodePath("Sprite2D")
@@ -20,7 +76,6 @@ detection_ray = NodePath("DetectionRay")
 state_manager = NodePath("StateManager")
 health = 600
 knockback_force = 1000.0
-detection_range = 1000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1250711]
 texture = ExtResource("2_qw1di")
@@ -28,10 +83,11 @@ region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=1491725644]
-position = Vector2(7, -8)
 shape = SubResource("RectangleShape2D_t1gp5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1131336322]
+libraries/ = SubResource("AnimationLibrary_d8xgv")
+autoplay = &"idle"
 
 [node name="StateManager" type="Node" parent="." unique_id=473498546 node_paths=PackedStringArray("entity", "current_state")]
 script = ExtResource("3_x335m")
@@ -55,4 +111,7 @@ metadata/_custom_type_script = "uid://ctis4npke0thu"
 script = ExtResource("7_pv268")
 metadata/_custom_type_script = "uid://ctis4npke0thu"
 
-[node name="DetectionRay" type="RayCast2D" parent="." unique_id=162638799]
+[node name="DetectionRay" type="RayCast2D" parent="." unique_id=162638799 node_paths=PackedStringArray("entity")]
+collision_mask = 3
+script = ExtResource("8_x335m")
+entity = NodePath("..")

@@ -5,9 +5,10 @@
 [ext_resource type="TileSet" uid="uid://ccy8enenc4n88" path="res://src/tiles/industrial_tile_set.tres" id="2_i0n62"]
 [ext_resource type="PackedScene" uid="uid://bcaak6q4yo4dw" path="res://src/transistions/transition.tscn" id="3_i0n62"]
 [ext_resource type="PackedScene" uid="uid://f6mig7or4cal" path="res://src/enemies/melee_robo/melee_robo.tscn" id="5_d243y"]
+[ext_resource type="PackedScene" uid="uid://bxna0m7nvp7p2" path="res://src/enemies/ranged_robo/ranged_robo.tscn" id="6_k8e5o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1gp5"]
-size = Vector2(3134, 994)
+size = Vector2(3134, 863)
 
 [node name="Scene1" type="Node2D" unique_id=536061306]
 script = ExtResource("1_i0n62")
@@ -43,8 +44,11 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraLimits" unique_id=193089254]
 visible = false
-position = Vector2(1502, -367)
+position = Vector2(1502, -407.5)
 shape = SubResource("RectangleShape2D_t1gp5")
 
 [node name="MeleeRobo" parent="." unique_id=490521445 instance=ExtResource("5_d243y")]
 position = Vector2(1698, -142)
+
+[node name="RangedRobo" parent="." unique_id=311991424 instance=ExtResource("6_k8e5o")]
+position = Vector2(366, -639)

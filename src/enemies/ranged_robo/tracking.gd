@@ -9,6 +9,13 @@ func _update() -> void:
 
 
 func _physics_update(delta: float) -> void:
-	entity.tracking_timer -= delta
 	if entity.tracking_timer <= 0:
 		change_state.emit(&"attack")
+	
+	if not entity.can_see_player():
+		change_state.emit(&"idle")
+		
+	# Rotate sprite based on aim direction
+	var aim_angle = entity.detection_ray.target_position.angle()
+	entity.sprite_2d.rotation = aim_angle
+	entity.collision_box.rotation = aim_angle
