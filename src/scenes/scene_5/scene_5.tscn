@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://ei1tyvjqi7pi" path="res://src/tiles/bg_tile_set.tres" id="1_w60yk"]
 [ext_resource type="TileSet" uid="uid://ccy8enenc4n88" path="res://src/tiles/industrial_tile_set.tres" id="2_ip5fx"]
+[ext_resource type="PackedScene" uid="uid://bxna0m7nvp7p2" path="res://src/enemies/ranged_robo/ranged_robo.tscn" id="3_fjviu"]
 [ext_resource type="PackedScene" uid="uid://bcaak6q4yo4dw" path="res://src/transistions/transition.tscn" id="3_ip5fx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fjviu"]
@@ -24,6 +25,9 @@ position = Vector2(98, 111)
 
 [node name="from_scene_2" type="Marker2D" parent="Spawns" unique_id=1983231983]
 position = Vector2(-83, 1460)
+
+[node name="RangedRobo" parent="Spawns" unique_id=311991424 instance=ExtResource("3_fjviu")]
+position = Vector2(255, 927)
 
 [node name="Transitions" type="Node2D" parent="." unique_id=1373812312]
 

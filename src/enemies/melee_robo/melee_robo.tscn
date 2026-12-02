@@ -300,6 +300,7 @@ sprite_2d = NodePath("Pivot/Sprite2D")
 animation_player = NodePath("AnimationPlayer")
 detection_ray = NodePath("DetectionRay")
 state_manager = NodePath("StateManager")
+detection_range = 500.0
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1945630863]
 
@@ -346,6 +347,17 @@ script = ExtResource("3_g8wij")
 position = Vector2(-1.5, 0)
 shape = SubResource("RectangleShape2D_1l4rv")
 
+[node name="DetectionRay" type="RayCast2D" parent="." unique_id=965264964]
+target_position = Vector2(117, 0)
+
+[node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=1169687541]
+emitting = false
+amount = 50
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_d5gcw")
+
 [node name="StateManager" type="Node2D" parent="." unique_id=2124382809 node_paths=PackedStringArray("entity", "current_state")]
 script = ExtResource("1_4dcrk")
 entity = NodePath("..")
@@ -362,16 +374,5 @@ script = ExtResource("6_d5gcw")
 
 [node name="Hurt" type="Node2D" parent="StateManager" unique_id=418538625]
 script = ExtResource("8_asjuk")
-
-[node name="DetectionRay" type="RayCast2D" parent="." unique_id=965264964]
-target_position = Vector2(117, 0)
-
-[node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=1169687541]
-emitting = false
-amount = 50
-lifetime = 0.6
-one_shot = true
-explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_d5gcw")
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

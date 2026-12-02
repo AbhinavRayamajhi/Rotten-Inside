@@ -346,6 +346,18 @@ width = 20.0
 texture = SubResource("GradientTexture2D_0t45b")
 texture_mode = 2
 
+[node name="DetectionRay" type="RayCast2D" parent="." unique_id=162638799 node_paths=PackedStringArray("entity")]
+script = ExtResource("8_x335m")
+entity = NodePath("..")
+
+[node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=380433522]
+emitting = false
+amount = 50
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_x335m")
+
 [node name="StateManager" type="Node" parent="." unique_id=473498546 node_paths=PackedStringArray("entity", "current_state")]
 script = ExtResource("3_x335m")
 entity = NodePath("..")
@@ -367,17 +379,5 @@ metadata/_custom_type_script = "uid://ctis4npke0thu"
 [node name="Hurt" type="Node" parent="StateManager" unique_id=1398187604]
 script = ExtResource("7_pv268")
 metadata/_custom_type_script = "uid://ctis4npke0thu"
-
-[node name="DetectionRay" type="RayCast2D" parent="." unique_id=162638799 node_paths=PackedStringArray("entity")]
-script = ExtResource("8_x335m")
-entity = NodePath("..")
-
-[node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=380433522]
-emitting = false
-amount = 50
-lifetime = 0.6
-one_shot = true
-explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_x335m")
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

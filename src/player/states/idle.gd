@@ -26,7 +26,7 @@ func _physics_update(delta: float) -> void:
 	# Attack
 	if Input.is_action_just_pressed("attack"):
 		if entity.current_mode == Enums.Mode.MELEE:
-			change_state.emit(&"meleeattack")
+			change_state.emit(&"rangedattack")
 		return
 	
 	# Walk

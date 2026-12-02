@@ -4,10 +4,16 @@ class_name Player
 
 @onready var pivot: Node2D = $Pivot
 @onready var sprite_2d: Sprite2D = $Pivot/Sprite2D
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_manager: StateManager = $StateManager
+
 @onready var hurt_box: Area2D = $HurtBox
 @onready var hit_box: Area2D = $Pivot/HitBox
+
+@onready var laser_hit_box: Area2D = $LaserHitBox
+@onready var laser_ray: RayCast2D = $LaserRay
+
 
 @export var melee_stats : PlayerStats
 
@@ -29,6 +35,9 @@ var knockback_force : float = 1000.0
 
 var dash_timer : float = 0
 var dash_cooldown_timer : float = 0
+
+var laser_tracking : bool = false
+var laser_firing : bool = false
 
 
 func _ready() -> void:

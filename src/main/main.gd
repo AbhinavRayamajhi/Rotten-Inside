@@ -10,8 +10,8 @@ var player_death_spawn : Vector2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Events.scene_change_requested.connect(load_room)
-	Events.player_died.connect(player_respawn)
+	Events.scene_change_requested.connect(load_room, CONNECT_DEFERRED)
+	Events.player_died.connect(player_respawn, CONNECT_DEFERRED)
 	load_room("res://src/scenes/scene_1/scene_1.tscn", "new_game_spawn")
 	player_death_spawn = get_node("Scene1/Spawns/new_game_spawn").global_position
 

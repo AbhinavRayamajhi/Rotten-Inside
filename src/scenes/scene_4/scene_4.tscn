@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://ccy8enenc4n88" path="res://src/tiles/industrial_tile_set.tres" id="2_brlqe"]
 [ext_resource type="PackedScene" uid="uid://bcaak6q4yo4dw" path="res://src/transistions/transition.tscn" id="3_brlqe"]
 [ext_resource type="PackedScene" uid="uid://f6mig7or4cal" path="res://src/enemies/melee_robo/melee_robo.tscn" id="3_t5hcw"]
+[ext_resource type="PackedScene" uid="uid://bxna0m7nvp7p2" path="res://src/enemies/ranged_robo/ranged_robo.tscn" id="5_shsiy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t5hcw"]
 size = Vector2(5440, 2243)
@@ -50,9 +51,21 @@ end_point = Vector2(-192, 0)
 [node name="to_scene_6" parent="Transitions" unique_id=1578113432 instance=ExtResource("3_brlqe")]
 visible = false
 position = Vector2(-579, 503)
-to_scene_path = "C:/Users/abhin/OneDrive/Desktop/Godot/Rotten-Inside/src/scenes/scene_3/scene_3.tscn"
+to_scene_path = "res://src/scenes/scene_5/scene_5.tscn"
 to_scene_spawn = "from_scene_5"
 end_point = Vector2(-192, 0)
+
+[node name="RangedRobo" parent="Transitions" unique_id=311991424 instance=ExtResource("5_shsiy")]
+position = Vector2(1260, 1758)
+
+[node name="RangedRobo2" parent="Transitions" unique_id=919757148 instance=ExtResource("5_shsiy")]
+position = Vector2(2769, 1738)
+
+[node name="RangedRobo3" parent="Transitions" unique_id=649486150 instance=ExtResource("5_shsiy")]
+position = Vector2(1431, 101)
+
+[node name="RangedRobo4" parent="Transitions" unique_id=1496341571 instance=ExtResource("5_shsiy")]
+position = Vector2(2963, 92)
 
 [node name="CameraLimits" type="Area2D" parent="." unique_id=644651634]
 visible = false

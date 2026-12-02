@@ -12,7 +12,7 @@ func _draw() -> void:
 	if entity.tracking_timer <= 0:
 		return
 	var end_point := to_local(get_collision_point()) if is_colliding() else target_position
-	draw_line(target_position.normalized() * radius, end_point, Color.RED, 2.0)
+	draw_line(target_position.normalized() * radius, end_point, Color.WHITE, 2.0)
 
 
 func change_hitbox_to_laser(hitbox_area : Area2D, hitbox_shape :CollisionShape2D) -> void:
