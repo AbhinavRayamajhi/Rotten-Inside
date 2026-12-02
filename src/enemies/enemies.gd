@@ -32,4 +32,4 @@ func can_see_player() -> bool:
 	
 	detection_ray.target_position = to_local(player.global_position)
 	detection_ray.force_raycast_update()
-	return detection_ray.get_collider() == player
+	return not detection_ray.is_colliding()

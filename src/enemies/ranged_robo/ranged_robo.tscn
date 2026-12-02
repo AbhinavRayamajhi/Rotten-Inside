@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7ps64mih3ywi" path="res://src/enemies/ranged_robo/ranged_robo.gd" id="1_htknl"]
 [ext_resource type="Texture2D" uid="uid://0tm8v0flm412" path="res://src/enemies/ranged_robo/ranged_robo.png" id="2_qw1di"]
+[ext_resource type="Script" uid="uid://dlb2m3sevc4tu" path="res://src/enemies/ranged_robo/damage.gd" id="3_d8xgv"]
 [ext_resource type="Script" uid="uid://7pmdo6g50w7i" path="res://src/enemies/ranged_robo/states/state_manager.gd" id="3_x335m"]
 [ext_resource type="Script" uid="uid://c76kjf1k8k8n5" path="res://src/enemies/ranged_robo/states/idle.gd" id="4_d8xgv"]
 [ext_resource type="Script" uid="uid://c3o3ctbrhvf5k" path="res://src/enemies/ranged_robo/tracking.gd" id="5_bfpqe"]
@@ -25,6 +26,208 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Rect2(0, 0, 96, 96)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathBurst:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HurtBox:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HitBox:monitorable")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("HitBox/LaserLine:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_bfpqe"]
+resource_name = "attack_1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBox:monitorable")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.36666667, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBox/LaserLine:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.36666667, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_u4lk5"]
+resource_name = "death"
+length = 1.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 96, 96, 96), Rect2(96, 96, 96, 96), Rect2(192, 96, 96, 96), Rect2(288, 96, 96, 96), Rect2(384, 96, 96, 96), Rect2(480, 96, 96, 96)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6333333, 1.0666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(4.415934, 4.415934, 4.415934, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeathBurst:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.0666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HurtBox:monitoring")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HitBox/LaserLine:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_pv268"]
+resource_name = "hurt"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(4.415934, 4.415934, 4.415934, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.5, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 192, 96, 96), Rect2(96, 192, 96, 96), Rect2(192, 192, 96, 96), Rect2(288, 192, 96, 96)]
 }
 
 [sub_resource type="Animation" id="Animation_x335m"]
@@ -62,14 +265,42 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_d8xgv"]
 _data = {
 &"RESET": SubResource("Animation_nglop"),
+&"attack_1": SubResource("Animation_bfpqe"),
+&"death": SubResource("Animation_u4lk5"),
+&"hurt": SubResource("Animation_pv268"),
 &"idle": SubResource("Animation_x335m"),
 &"tracking": SubResource("Animation_d8xgv")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1l4rv"]
+size = Vector2(62, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khnel"]
+
+[sub_resource type="Gradient" id="Gradient_8bolh"]
+offsets = PackedFloat32Array(0, 0.12871288, 0.5049505, 0.8613861, 1)
+colors = PackedColorArray(0, 1, 1, 0, 0.54901963, 1, 1, 0.54901963, 1, 1, 1, 1, 0.54901963, 0.7529412, 0.7529412, 0.54901963, 0, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0t45b"]
+gradient = SubResource("Gradient_8bolh")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x335m"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 350.0
+gravity = Vector3(0, 0, 0)
+scale_min = 7.0
+scale_max = 11.0
+color = Color(4.415934, 4.415934, 4.415934, 1)
 
 [node name="RangedRobo" type="CharacterBody2D" unique_id=311991424 node_paths=PackedStringArray("sprite_2d", "animation_player", "detection_ray", "state_manager")]
 collision_layer = 16
 script = ExtResource("1_htknl")
 track_time = 3.0
+rotate_speed = 1.571
 sprite_2d = NodePath("Sprite2D")
 animation_player = NodePath("AnimationPlayer")
 detection_ray = NodePath("DetectionRay")
@@ -89,6 +320,32 @@ shape = SubResource("RectangleShape2D_t1gp5")
 libraries/ = SubResource("AnimationLibrary_d8xgv")
 autoplay = &"idle"
 
+[node name="HurtBox" type="Area2D" parent="." unique_id=635003834]
+collision_layer = 32
+collision_mask = 8
+monitorable = false
+
+[node name="HurtCollision" type="CollisionShape2D" parent="HurtBox" unique_id=1195994816]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_1l4rv")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1539481426]
+collision_layer = 64
+collision_mask = 4
+monitoring = false
+monitorable = false
+script = ExtResource("3_d8xgv")
+
+[node name="HitCollision" type="CollisionShape2D" parent="HitBox" unique_id=1895103953]
+shape = SubResource("RectangleShape2D_khnel")
+
+[node name="LaserLine" type="Line2D" parent="HitBox" unique_id=583974911]
+visible = false
+points = PackedVector2Array(0, 0, 100, 0)
+width = 20.0
+texture = SubResource("GradientTexture2D_0t45b")
+texture_mode = 2
+
 [node name="StateManager" type="Node" parent="." unique_id=473498546 node_paths=PackedStringArray("entity", "current_state")]
 script = ExtResource("3_x335m")
 entity = NodePath("..")
@@ -103,7 +360,7 @@ metadata/_custom_type_script = "uid://ctis4npke0thu"
 script = ExtResource("5_bfpqe")
 metadata/_custom_type_script = "uid://ctis4npke0thu"
 
-[node name="Attack" type="Node" parent="StateManager" unique_id=2083663093]
+[node name="Attack1" type="Node" parent="StateManager" unique_id=2083663093]
 script = ExtResource("6_u4lk5")
 metadata/_custom_type_script = "uid://ctis4npke0thu"
 
@@ -112,6 +369,15 @@ script = ExtResource("7_pv268")
 metadata/_custom_type_script = "uid://ctis4npke0thu"
 
 [node name="DetectionRay" type="RayCast2D" parent="." unique_id=162638799 node_paths=PackedStringArray("entity")]
-collision_mask = 3
 script = ExtResource("8_x335m")
 entity = NodePath("..")
+
+[node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=380433522]
+emitting = false
+amount = 50
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_x335m")
+
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

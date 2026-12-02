@@ -10,7 +10,7 @@ func _update() -> void:
 
 func _physics_update(delta: float) -> void:
 	if entity.tracking_timer <= 0:
-		change_state.emit(&"attack")
+		change_state.emit(&"attack1")
 	
 	if not entity.can_see_player():
 		change_state.emit(&"idle")

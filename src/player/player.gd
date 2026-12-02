@@ -7,6 +7,7 @@ class_name Player
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_manager: StateManager = $StateManager
 @onready var hurt_box: Area2D = $HurtBox
+@onready var hit_box: Area2D = $Pivot/HitBox
 
 @export var melee_stats : PlayerStats
 

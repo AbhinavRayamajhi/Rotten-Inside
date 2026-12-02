@@ -8,3 +8,7 @@ func _enter() -> void:
 
 func _physics_update(delta: float) -> void:
 	entity.apply_gravity(delta);
+
+
+func _exit() -> void:
+	entity.attack_hit_box.set_deferred(&"monitorable", false)

@@ -4,6 +4,7 @@ extends Enemy
 
 @export var speed : float = 300.0
 @export var attack_range : float = 60.0
+@onready var attack_hit_box: Area2D = $Pivot/AttackHitBox
 
 
 func _physics_process(delta: float) -> void:
@@ -14,7 +15,6 @@ func _physics_process(delta: float) -> void:
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	lose_health(player.current_stats.damage)
-	print(health)
 	var dir:= (global_position - area.global_position).normalized()
 	apply_knockback(dir)
 	state_manager.current_state.change_state.emit(&"hurt")

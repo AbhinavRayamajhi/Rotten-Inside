@@ -21,3 +21,4 @@ func _physics_update(delta: float) -> void:
 func _exit() -> void:
 	if not entity.is_on_floor():
 		entity.velocity.x = prev_velocity_x
+	entity.hit_box.set_deferred(&"monitorable", false)

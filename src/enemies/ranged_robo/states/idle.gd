@@ -10,5 +10,8 @@ func _update() -> void:
 
 
 func _physics_update(delta: float) -> void:
+	entity.sprite_2d.rotation = move_toward(entity.sprite_2d.rotation, 0, entity.rotate_speed * delta)
+	entity.collision_box.rotation = move_toward(entity.collision_box.rotation, 0, entity.rotate_speed * delta)
 	if entity.can_see_player():
 		change_state.emit(&"tracking")
+ 
