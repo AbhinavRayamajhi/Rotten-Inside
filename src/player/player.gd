@@ -14,6 +14,7 @@ class_name Player
 @onready var laser_hit_box: Area2D = $LaserHitBox
 @onready var laser_ray: RayCast2D = $LaserRay
 
+@onready var sfx: AudioStreamPlayer2D = $SFX
 
 @export var melee_stats : PlayerStats
 
@@ -114,3 +115,8 @@ func invincibility_flash_check() -> void:
 
 func apply_knockback(dir : Vector2) -> void:
 	velocity = (dir * knockback_force)
+
+
+func play_sound(stream : AudioStream) -> void:
+	sfx.stream = stream
+	sfx.play()

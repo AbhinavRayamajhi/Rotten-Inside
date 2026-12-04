@@ -293,13 +293,14 @@ scale_min = 7.0
 scale_max = 11.0
 color = Color(4.415934, 4.415934, 4.415934, 1)
 
-[node name="MeleeRobo" type="CharacterBody2D" unique_id=490521445 node_paths=PackedStringArray("sprite_2d", "animation_player", "detection_ray", "state_manager")]
+[node name="MeleeRobo" type="CharacterBody2D" unique_id=490521445 node_paths=PackedStringArray("sprite_2d", "animation_player", "detection_ray", "state_manager", "sfx")]
 collision_layer = 16
 script = ExtResource("1_7bf7t")
 sprite_2d = NodePath("Pivot/Sprite2D")
 animation_player = NodePath("AnimationPlayer")
 detection_ray = NodePath("DetectionRay")
 state_manager = NodePath("StateManager")
+sfx = NodePath("SFX")
 detection_range = 500.0
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1945630863]
@@ -374,5 +375,8 @@ script = ExtResource("6_d5gcw")
 
 [node name="Hurt" type="Node2D" parent="StateManager" unique_id=418538625]
 script = ExtResource("8_asjuk")
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1787242438]
+bus = &"SFX"
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

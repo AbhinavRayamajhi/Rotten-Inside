@@ -454,4 +454,7 @@ metadata/_custom_type_script = "uid://ctis4npke0thu"
 script = ExtResource("13_rl62b")
 metadata/_custom_type_script = "uid://ctis4npke0thu"
 
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=394996159]
+bus = &"SFX"
+
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

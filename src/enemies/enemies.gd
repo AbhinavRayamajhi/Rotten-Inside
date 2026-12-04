@@ -5,6 +5,7 @@ class_name Enemy
 @export var animation_player: AnimationPlayer
 @export var detection_ray: RayCast2D 
 @export var state_manager : StateManager
+@export var sfx : AudioStreamPlayer2D
 
 @export var health : int = 800
 @export var knockback_force : float = 800.0
@@ -33,3 +34,8 @@ func can_see_player() -> bool:
 	detection_ray.target_position = to_local(player.global_position)
 	detection_ray.force_raycast_update()
 	return not detection_ray.is_colliding()
+
+
+func play_sound(stream : AudioStream) -> void:
+	sfx.stream = stream
+	sfx.play()
