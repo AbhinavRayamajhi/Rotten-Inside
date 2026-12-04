@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://d3lkv32krjq1u"]
+
+[ext_resource type="Texture2D" uid="uid://c86jyhw8u4v27" path="res://src/ui/main_menu/Bg.jpg" id="1_2hyyg"]
+[ext_resource type="Script" uid="uid://c18xvbw4p1yjx" path="res://src/ui/main_menu/main_menu.gd" id="1_4ux21"]
+
+[node name="MainMenu" type="Control" unique_id=1019235545]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4ux21")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1584721679]
+layout_mode = 0
+offset_right = 7500.0
+offset_bottom = 3473.0
+scale = Vector2(0.3, 0.3)
+offset_transform_scale = Vector2(0.4, 0.4)
+mouse_filter = 2
+texture = ExtResource("1_2hyyg")
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1435547994]
+layout_mode = 1
+offset_left = 978.0
+offset_top = 321.0
+offset_right = 1479.0
+offset_bottom = 822.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=347831828]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1449439939]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 48
+text = "ROTTEN INSIDE"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=30365218]
+custom_minimum_size = Vector2(220, 55)
+layout_mode = 2
+text = "START"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1851716752]
+custom_minimum_size = Vector2(220, 55)
+layout_mode = 2
+text = "QUIT
+
+"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

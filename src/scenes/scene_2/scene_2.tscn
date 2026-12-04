@@ -21,13 +21,13 @@ tile_set = ExtResource("1_88vqn")
 [node name="Spawns" type="Node2D" parent="." unique_id=399233229]
 
 [node name="from_scene_1" type="Marker2D" parent="Spawns" unique_id=1789676684]
-position = Vector2(68, -438)
+position = Vector2(67, -453)
 
 [node name="from_scene_3" type="Marker2D" parent="Spawns" unique_id=1145575311]
-position = Vector2(1222, -1276)
+position = Vector2(1222, -1262)
 
 [node name="from_scene_5" type="Marker2D" parent="Spawns" unique_id=174500007]
-position = Vector2(1454, -101)
+position = Vector2(1462, -101)
 
 [node name="from_scene_4" type="Marker2D" parent="Spawns" unique_id=157532831]
 position = Vector2(544, -95)

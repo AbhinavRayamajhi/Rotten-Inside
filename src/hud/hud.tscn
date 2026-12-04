@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://7oaytaan81i8"]
+
+[ext_resource type="Script" uid="uid://8ink0ixgmagj" path="res://src/hud/hud.gd" id="1_t0re6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t0re6"]
+bg_color = Color(0.14509805, 0.16470589, 0.18039216, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34901962, 0.38039216, 0.40784314, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3phq6"]
+bg_color = Color(0.6392157, 0.23137255, 0.2627451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4392157, 0.15294118, 0.18039216, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="HUD" type="CanvasLayer" unique_id=1721038328]
+script = ExtResource("1_t0re6")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=243782086]
+custom_minimum_size = Vector2(260, 45)
+offset_left = 103.0
+offset_top = 82.0
+offset_right = 650.0
+offset_bottom = 139.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1001100209]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=625322115]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2124387235]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "DURABILITY"
+vertical_alignment = 1
+
+[node name="Numbers" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=845160498]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(2.454227, 2.454227, 2.454227, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1271170910]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_t0re6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3phq6")
+value = 100.0
+show_percentage = false

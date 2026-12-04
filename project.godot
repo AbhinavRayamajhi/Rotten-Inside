@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Rotten Inside"
-run/main_scene="uid://cicvl7m1gy7wm"
+run/main_scene="uid://d3lkv32krjq1u"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -24,7 +24,6 @@ Events="*uid://br730a2eggo41"
 window/size/viewport_width=1500
 window/size/viewport_height=840
 window/stretch/mode="viewport"
-window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
 
 [input]
