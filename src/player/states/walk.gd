@@ -37,3 +37,7 @@ func _physics_update(delta: float) -> void:
 	# Idle
 	if entity.velocity.x == 0:
 		change_state.emit(&"idle")
+
+
+func _exit() -> void:
+	entity.stop_sound()

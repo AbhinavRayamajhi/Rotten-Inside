@@ -6,8 +6,13 @@
 [ext_resource type="Script" uid="uid://ckj3r2gwm0laf" path="res://src/player/states/state_manager.gd" id="3_l271a"]
 [ext_resource type="Script" uid="uid://bq1b0cas0fnig" path="res://src/player/states/idle.gd" id="3_mf2ua"]
 [ext_resource type="Script" uid="uid://m0xerrg30d8w" path="res://src/player/states/walk.gd" id="4_5f2sf"]
+[ext_resource type="AudioStream" uid="uid://3a1kqjwa5ry3" path="res://src/audio/player/punch.mp3" id="4_6bm8s"]
 [ext_resource type="Script" uid="uid://cvqi7hdj8fm3e" path="res://src/player/states/jump.gd" id="4_244u8"]
+[ext_resource type="AudioStream" uid="uid://cgmre6i1bgey1" path="res://src/audio/player/dash_laser.mp3" id="4_vwsmr"]
+[ext_resource type="AudioStream" uid="uid://bm32dxb32ujp3" path="res://src/audio/player/run.mp3" id="5_hrerp"]
+[ext_resource type="AudioStream" uid="uid://de3ru1ev6nyhq" path="res://src/audio/player/jump.mp3" id="5_jcdrv"]
 [ext_resource type="Script" uid="uid://1xb4hy2vd2m5" path="res://src/player/states/double_jump.gd" id="6_jiejy"]
+[ext_resource type="AudioStream" uid="uid://clq3sqt2wjcem" path="res://src/audio/player/wall_slide.mp3" id="6_oyld2"]
 [ext_resource type="Script" uid="uid://bx3lke8mmoc48" path="res://src/player/states/fall.gd" id="7_x42xx"]
 [ext_resource type="Script" uid="uid://dovnihx4ce3f7" path="res://src/player/states/dash.gd" id="8_l271a"]
 [ext_resource type="Script" uid="uid://b4n5c4y5rmi27" path="res://src/player/states/wall_slide.gd" id="10_8ydov"]
@@ -118,7 +123,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_rl62b"]
 resource_name = "dash"
-length = 0.25
+length = 0.65
 loop_mode = 1
 step = 0.0
 tracks/0/type = "value"
@@ -140,10 +145,24 @@ tracks/1/path = NodePath("Pivot/Sprite2D:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2),
+"times": PackedFloat32Array(0, 0.53999996),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [Color(0.99696296, 0.59126616, 0.6189013, 1), Color(1, 1, 1, 1)]
+"values": [Color(0.7909661, 0.19427502, 0.28459036, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("4_vwsmr")],
+"method": &"play_sound"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_hrerp"]
@@ -258,6 +277,20 @@ tracks/0/keys = {
 "update": 0,
 "values": [Rect2(1, 138, 50, 125)]
 }
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("5_jcdrv")],
+"method": &"play_sound"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_oyld2"]
 resource_name = "laser_charge"
@@ -267,7 +300,7 @@ resource_name = "laser_release"
 
 [sub_resource type="Animation" id="Animation_6bm8s"]
 resource_name = "melee_attack"
-length = 0.6333333
+length = 0.73333335
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -287,10 +320,24 @@ tracks/1/path = NodePath("Pivot/Sprite2D:region_rect")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.26666668),
+"times": PackedFloat32Array(0, 0.06666667, 0.23333333),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [Rect2(0, 795, 82, 129), Rect2(135, 795, 82, 129), Rect2(257, 795, 100, 129)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("4_6bm8s")],
+"method": &"play_sound"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_2smqc"]
@@ -310,6 +357,20 @@ tracks/0/keys = {
 "update": 1,
 "values": [Rect2(0, 397, 78, 130), Rect2(139, 401, 58, 127), Rect2(260, 397, 93, 132), Rect2(408, 400, 55, 128)]
 }
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("5_hrerp")],
+"method": &"play_sound"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_wlj80"]
 resource_name = "wall_slide"
@@ -326,6 +387,20 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Rect2(0, 667, 69, 122)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("6_oyld2")],
+"method": &"play_sound"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cwolq"]

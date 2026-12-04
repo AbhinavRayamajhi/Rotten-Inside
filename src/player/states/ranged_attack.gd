@@ -28,7 +28,7 @@ func _exit() -> void:
 	entity.laser_firing = false;
 	entity.laser_hit_box.set_deferred(&"monitorable", false)
 	entity.laser_ray.queue_redraw()
-
+	entity.stop_sound()
 
 func mouse_aim() -> void:
 	var mouse_pos = entity.get_global_mouse_position()

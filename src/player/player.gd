@@ -120,3 +120,6 @@ func apply_knockback(dir : Vector2) -> void:
 func play_sound(stream : AudioStream) -> void:
 	sfx.stream = stream
 	sfx.play()
+
+func stop_sound() -> void:
+	sfx.stop()

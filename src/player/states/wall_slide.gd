@@ -39,3 +39,7 @@ func _physics_update(delta: float) -> void:
 	if not entity.is_on_wall():
 		change_state.emit(&"fall")
 		return
+
+
+func _exit() -> void:
+	entity.stop_sound()

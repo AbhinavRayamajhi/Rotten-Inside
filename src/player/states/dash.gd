@@ -25,3 +25,7 @@ func _physics_update(delta: float) -> void:
 			change_state.emit(&"walk")
 		else:
 			change_state.emit(&"idle")
+
+
+func _exit() -> void:
+	entity.stop_sound()

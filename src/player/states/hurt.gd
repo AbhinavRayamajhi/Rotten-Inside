@@ -17,3 +17,7 @@ func _enter() -> void:
 		change_state.emit.call_deferred(&"idle")
 	else:
 		change_state.emit.call_deferred(&"fall")
+
+
+func _exit() -> void:
+	entity.stop_sound()
