@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://i0yqf6qf1ubr"]
+
+[ext_resource type="FontFile" uid="uid://by2261yupx513" path="res://src/ui/fonts/batmfo__.ttf" id="1_7hw33"]
+[ext_resource type="FontFile" uid="uid://c23lnlglisky1" path="res://src/ui/fonts/batmfa__.ttf" id="1_tgele"]
+
+[resource]
+Button/colors/font_color = Color(0.85882354, 0.019607844, 0.019607844, 1)
+Button/fonts/font = ExtResource("1_7hw33")
+Label/fonts/font = ExtResource("1_tgele")

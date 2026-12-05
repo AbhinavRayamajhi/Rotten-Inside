@@ -28,7 +28,3 @@ func _physics_update(delta: float) -> void:
 	# Fall
 	if not entity.is_on_floor() and entity.velocity.y >= 10:
 		change_state.emit(&"fall")
-
-
-func _exit() -> void:
-	entity.stop_sound()

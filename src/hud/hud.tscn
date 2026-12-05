@@ -65,3 +65,39 @@ theme_override_styles/background = SubResource("StyleBoxFlat_t0re6")
 theme_override_styles/fill = SubResource("StyleBoxFlat_3phq6")
 value = 100.0
 show_percentage = false
+
+[node name="TutorialPrompt" type="Control" parent="." unique_id=1009040223]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 418.0
+offset_bottom = 66.0
+
+[node name="Panel" type="Panel" parent="TutorialPrompt" unique_id=201184440]
+layout_mode = 0
+offset_left = 919.0
+offset_top = 13.0
+offset_right = 1457.0
+offset_bottom = 205.0
+
+[node name="Title" type="Label" parent="TutorialPrompt" unique_id=1419886526]
+layout_mode = 0
+offset_left = 1093.0
+offset_top = 29.0
+offset_right = 1287.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.93333334, 0.23529412, 0.32941177, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "Tutorial"
+
+[node name="Label" type="Label" parent="TutorialPrompt" unique_id=1375803196]
+layout_mode = 0
+offset_left = 921.0
+offset_top = 84.0
+offset_right = 1458.0
+offset_bottom = 191.0
+theme_override_font_sizes/font_size = 24
+text = "Movement : A and D
+Jump : Space"
+horizontal_alignment = 1

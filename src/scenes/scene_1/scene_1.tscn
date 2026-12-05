@@ -9,6 +9,18 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1gp5"]
 size = Vector2(3134, 863)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d243y"]
+size = Vector2(319.5, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8e5o"]
+size = Vector2(188.75, 82.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oaycs"]
+size = Vector2(158, 92.625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpx4o"]
+size = Vector2(604, 92.625)
+
 [node name="Scene1" type="Node2D" unique_id=536061306]
 script = ExtResource("1_i0n62")
 
@@ -21,14 +33,16 @@ tile_map_data = PackedByteArray("AAAPAP//AQAEAAEAAAAPAAAAAQABAAIAAAAlAPz/AgAAAAI
 tile_set = ExtResource("2_i0n62")
 
 [node name="Spawns" type="Node2D" parent="." unique_id=231183022]
+visible = false
 
 [node name="new_game_spawn" type="Marker2D" parent="Spawns" unique_id=126549116]
-position = Vector2(56, -677)
+position = Vector2(58, -294)
 
 [node name="from_scene_2" type="Marker2D" parent="Spawns" unique_id=1185818015]
 position = Vector2(3035, -448)
 
 [node name="Transitions" type="Node2D" parent="." unique_id=1848093451]
+visible = false
 
 [node name="to_scene_2" parent="Transitions" unique_id=142645661 instance=ExtResource("3_i0n62")]
 position = Vector2(3069, -384)
@@ -37,6 +51,7 @@ to_scene_spawn = "from_scene_1"
 end_point = Vector2(0, -192)
 
 [node name="CameraLimits" type="Area2D" parent="." unique_id=422083941]
+visible = false
 collision_layer = 0
 collision_mask = 0
 monitorable = false
@@ -48,3 +63,46 @@ shape = SubResource("RectangleShape2D_t1gp5")
 
 [node name="MeleeRobo" parent="." unique_id=490521445 instance=ExtResource("5_d243y")]
 position = Vector2(2505, -111)
+
+[node name="TutorialPrompts" type="Node" parent="." unique_id=99374560]
+
+[node name="WalkJump" type="Area2D" parent="TutorialPrompts" unique_id=924856918]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialPrompts/WalkJump" unique_id=126007163]
+position = Vector2(160, -73)
+shape = SubResource("RectangleShape2D_d243y")
+
+[node name="DoubleJump" type="Area2D" parent="TutorialPrompts" unique_id=1204180456]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialPrompts/DoubleJump" unique_id=1038178839]
+position = Vector2(414.625, -170)
+shape = SubResource("RectangleShape2D_k8e5o")
+
+[node name="Dash" type="Area2D" parent="TutorialPrompts" unique_id=163446384]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialPrompts/Dash" unique_id=598590909]
+position = Vector2(720, -429)
+shape = SubResource("RectangleShape2D_oaycs")
+
+[node name="Punch" type="Area2D" parent="TutorialPrompts" unique_id=1622079978]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialPrompts/Punch" unique_id=1913399145]
+position = Vector2(1806, -79)
+shape = SubResource("RectangleShape2D_lpx4o")
+
+[connection signal="body_entered" from="TutorialPrompts/WalkJump" to="." method="_on_walk_jump_body_entered"]
+[connection signal="body_exited" from="TutorialPrompts/WalkJump" to="." method="_on_prompt_exited"]
+[connection signal="body_entered" from="TutorialPrompts/DoubleJump" to="." method="_on_double_jump_body_entered"]
+[connection signal="body_exited" from="TutorialPrompts/DoubleJump" to="." method="_on_prompt_exited"]
+[connection signal="body_entered" from="TutorialPrompts/Dash" to="." method="_on_dash_body_entered"]
+[connection signal="body_exited" from="TutorialPrompts/Dash" to="." method="_on_prompt_exited"]
+[connection signal="body_entered" from="TutorialPrompts/Punch" to="." method="_on_punch_body_entered"]
+[connection signal="body_exited" from="TutorialPrompts/Punch" to="." method="_on_prompt_exited"]

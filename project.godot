@@ -31,6 +31,10 @@ window/size/viewport_height=840
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
+[gui]
+
+theme/custom="uid://i0yqf6qf1ubr"
+
 [input]
 
 left={
@@ -69,6 +73,7 @@ attack={
 2d_physics/layer_5="Enemy Collision"
 2d_physics/layer_6="Enemy Hurtbox"
 2d_physics/layer_7="Enemy Hitbox"
+2d_physics/layer_8="Tutorial"
 
 [physics]
 

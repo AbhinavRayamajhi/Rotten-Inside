@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://c7ps64mih3ywi" path="res://src/enemies/ranged_robo/ranged_robo.gd" id="1_htknl"]
 [ext_resource type="Texture2D" uid="uid://0tm8v0flm412" path="res://src/enemies/ranged_robo/ranged_robo.png" id="2_qw1di"]
+[ext_resource type="AudioStream" uid="uid://dnbvufyg2t6y7" path="res://src/audio/enemies/laser.mp3" id="3_bfpqe"]
 [ext_resource type="Script" uid="uid://dlb2m3sevc4tu" path="res://src/enemies/ranged_robo/damage.gd" id="3_d8xgv"]
 [ext_resource type="Script" uid="uid://7pmdo6g50w7i" path="res://src/enemies/ranged_robo/states/state_manager.gd" id="3_x335m"]
 [ext_resource type="Script" uid="uid://c76kjf1k8k8n5" path="res://src/enemies/ranged_robo/states/idle.gd" id="4_d8xgv"]
+[ext_resource type="AudioStream" uid="uid://bw2cvn2rsknsx" path="res://src/audio/enemies/hit.mp3" id="4_u4lk5"]
 [ext_resource type="Script" uid="uid://c3o3ctbrhvf5k" path="res://src/enemies/ranged_robo/tracking.gd" id="5_bfpqe"]
+[ext_resource type="AudioStream" uid="uid://b2pqixe7vjlv8" path="res://src/audio/enemies/explode.mp3" id="5_pv268"]
 [ext_resource type="Script" uid="uid://uf0xqu81j1dk" path="res://src/enemies/ranged_robo/states/attack.gd" id="6_u4lk5"]
 [ext_resource type="Script" uid="uid://btjjocpieei58" path="res://src/enemies/ranged_robo/states/hurt.gd" id="7_pv268"]
 [ext_resource type="Script" uid="uid://bg4p2nkipwi16" path="res://src/enemies/ranged_robo/detection_ray.gd" id="8_x335m"]
@@ -126,6 +129,20 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("3_bfpqe")],
+"method": &"play_sound"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_u4lk5"]
 resource_name = "death"
@@ -202,6 +219,23 @@ tracks/5/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.0666667),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [ExtResource("4_u4lk5")],
+"method": &"play_sound"
+}, {
+"args": [ExtResource("5_pv268")],
+"method": &"play_sound"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_pv268"]
 resource_name = "hurt"
@@ -228,6 +262,20 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [Rect2(0, 192, 96, 96), Rect2(96, 192, 96, 96), Rect2(192, 192, 96, 96), Rect2(288, 192, 96, 96)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("4_u4lk5")],
+"method": &"play_sound"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_x335m"]

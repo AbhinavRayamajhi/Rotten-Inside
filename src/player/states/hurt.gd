@@ -4,6 +4,7 @@ extends State
 func _enter() -> void:
 	entity.invincibility_timer = Constants.INVINCIBILITY_DURATION
 	entity.is_invincible = true
+	entity.play_sound(preload("res://src/audio/player/hurt.wav"))
 	
 	if entity.current_health <= 0:
 		entity.velocity.x = 0
@@ -17,7 +18,3 @@ func _enter() -> void:
 		change_state.emit.call_deferred(&"idle")
 	else:
 		change_state.emit.call_deferred(&"fall")
-
-
-func _exit() -> void:
-	entity.stop_sound()

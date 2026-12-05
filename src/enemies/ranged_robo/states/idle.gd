@@ -3,6 +3,7 @@ extends State
 
 func _enter() -> void:
 	entity.tracking_timer = 0.0
+	entity.stop_sound()
 
 
 func _update() -> void:

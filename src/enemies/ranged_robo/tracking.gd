@@ -3,6 +3,7 @@ extends State
 
 func _enter() -> void:
 	entity.tracking_timer = entity.track_time
+	entity.play_sound(preload("res://src/audio/enemies/missile_lock.mp3"))
 
 func _update() -> void:
 	entity.animation_player.play("tracking")

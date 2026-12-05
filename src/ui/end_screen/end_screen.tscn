@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bgkgloynoho5m"]
+
+[ext_resource type="Script" uid="uid://bhyt1kn0n1kui" path="res://src/ui/end_screen/end_screen.gd" id="1_6eggb"]
+
+[node name="EndScreen" type="Control" unique_id=1782183077]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6eggb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=251529770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.078431375, 0.08627451, 1)
+
+[node name="Label" type="Label" parent="." unique_id=422712896]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 259.0
+offset_right = 1322.0
+offset_bottom = 359.0
+theme_override_font_sizes/font_size = 100
+text = "TO BE CONTINUED"
+
+[node name="Button" type="Button" parent="." unique_id=810801771]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 431.0
+offset_right = 967.0
+offset_bottom = 507.0
+theme_override_font_sizes/font_size = 32
+text = "RETURN TO TITLE"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

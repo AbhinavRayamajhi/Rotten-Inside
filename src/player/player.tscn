@@ -9,11 +9,13 @@
 [ext_resource type="AudioStream" uid="uid://3a1kqjwa5ry3" path="res://src/audio/player/punch.mp3" id="4_6bm8s"]
 [ext_resource type="Script" uid="uid://cvqi7hdj8fm3e" path="res://src/player/states/jump.gd" id="4_244u8"]
 [ext_resource type="AudioStream" uid="uid://cgmre6i1bgey1" path="res://src/audio/player/dash_laser.mp3" id="4_vwsmr"]
+[ext_resource type="AudioStream" uid="uid://dq0y72xxbk6bu" path="res://src/audio/player/death.mp3" id="5_5shm8"]
 [ext_resource type="AudioStream" uid="uid://bm32dxb32ujp3" path="res://src/audio/player/run.mp3" id="5_hrerp"]
 [ext_resource type="AudioStream" uid="uid://de3ru1ev6nyhq" path="res://src/audio/player/jump.mp3" id="5_jcdrv"]
 [ext_resource type="Script" uid="uid://1xb4hy2vd2m5" path="res://src/player/states/double_jump.gd" id="6_jiejy"]
 [ext_resource type="AudioStream" uid="uid://clq3sqt2wjcem" path="res://src/audio/player/wall_slide.mp3" id="6_oyld2"]
 [ext_resource type="Script" uid="uid://bx3lke8mmoc48" path="res://src/player/states/fall.gd" id="7_x42xx"]
+[ext_resource type="AudioStream" uid="uid://sseoe04iq87b" path="res://src/audio/player/run2.mp3" id="8_hja65"]
 [ext_resource type="Script" uid="uid://dovnihx4ce3f7" path="res://src/player/states/dash.gd" id="8_l271a"]
 [ext_resource type="Script" uid="uid://b4n5c4y5rmi27" path="res://src/player/states/wall_slide.gd" id="10_8ydov"]
 [ext_resource type="Script" uid="uid://b6y5gft08j3e1" path="res://src/player/states/melee_attack.gd" id="12_2smqc"]
@@ -167,7 +169,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_hrerp"]
 resource_name = "death"
-length = 1.2
+length = 1.5333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -227,6 +229,20 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [ExtResource("5_5shm8")],
+"method": &"play_sound"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_cwolq"]
@@ -364,10 +380,13 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.2, 0.46),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [ExtResource("5_hrerp")],
+"method": &"play_sound"
+}, {
+"args": [ExtResource("8_hja65")],
 "method": &"play_sound"
 }]
 }

@@ -39,3 +39,7 @@ func can_see_player() -> bool:
 func play_sound(stream : AudioStream) -> void:
 	sfx.stream = stream
 	sfx.play()
+
+
+func stop_sound() -> void:
+	sfx.stop()
