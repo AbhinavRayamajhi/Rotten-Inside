@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://xwwyncjms66p" path="res://src/player/stats/melee_stats.tres" id="2_ylhto"]
 [ext_resource type="Script" uid="uid://ckj3r2gwm0laf" path="res://src/player/states/state_manager.gd" id="3_l271a"]
 [ext_resource type="Script" uid="uid://bq1b0cas0fnig" path="res://src/player/states/idle.gd" id="3_mf2ua"]
+[ext_resource type="Texture2D" uid="uid://cbrmshfkptkvn" path="res://src/player/punch.png" id="4_5efpn"]
 [ext_resource type="Script" uid="uid://m0xerrg30d8w" path="res://src/player/states/walk.gd" id="4_5f2sf"]
 [ext_resource type="AudioStream" uid="uid://3a1kqjwa5ry3" path="res://src/audio/player/punch.mp3" id="4_6bm8s"]
 [ext_resource type="Script" uid="uid://cvqi7hdj8fm3e" path="res://src/player/states/jump.gd" id="4_244u8"]
@@ -121,6 +122,30 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Pivot/HitBox/Sprite2D:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Pivot/HitBox/Sprite2D:region_rect")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 486, 388)]
 }
 
 [sub_resource type="Animation" id="Animation_rl62b"]
@@ -355,6 +380,30 @@ tracks/2/keys = {
 "method": &"play_sound"
 }]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/HitBox/Sprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/HitBox/Sprite2D:region_rect")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.23333333, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.40000004, 0.43333337, 0.4666667, 0.5, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 486, 388), Rect2(486, 0, 486, 388), Rect2(972, 0, 486, 388), Rect2(1458, 0, 486, 388), Rect2(1944, 0, 486, 388), Rect2(0, 388, 486, 388), Rect2(486, 388, 486, 388), Rect2(972, 388, 486, 388), Rect2(1458, 388, 486, 388), Rect2(1944, 388, 486, 388), Rect2(0, 776, 486, 388), Rect2(486, 776, 486, 388), Rect2(1458, 776, 486, 388)]
+}
 
 [sub_resource type="Animation" id="Animation_2smqc"]
 resource_name = "walk"
@@ -467,6 +516,14 @@ monitorable = false
 [node name="HitCollision" type="CollisionShape2D" parent="Pivot/HitBox" unique_id=1918495378]
 position = Vector2(49.88, -32.5)
 shape = SubResource("RectangleShape2D_t1gp5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot/HitBox" unique_id=1537774821]
+visible = false
+position = Vector2(60.57392, -30)
+scale = Vector2(0.35516903, 0.5)
+texture = ExtResource("4_5efpn")
+region_enabled = true
+region_rect = Rect2(0, 0, 486, 388)
 
 [node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=1886087943]
 emitting = false

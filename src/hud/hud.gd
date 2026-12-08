@@ -13,13 +13,13 @@ func _ready() -> void:
 	Events.tutorial_triggered.connect(show_tutorial_prompt, CONNECT_DEFERRED)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	health_bar.value = player.current_health
 	numbers.text = "%d / %d" %[
 		player.current_health,
 		player.current_stats.max_health
 	]
 
-func show_tutorial_prompt(text : String, visible : bool):
+func show_tutorial_prompt(text : String, text_visible : bool):
 	label.text = text
-	tutorial_prompt.visible = visible
+	tutorial_prompt.visible = text_visible

@@ -7,7 +7,7 @@ extends Enemy
 @onready var attack_hit_box: Area2D = $Pivot/AttackHitBox
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player")
 		return

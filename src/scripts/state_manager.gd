@@ -17,7 +17,7 @@ func _ready() -> void:
 	current_state._enter()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	current_state._update()
 
 

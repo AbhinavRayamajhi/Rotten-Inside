@@ -9,7 +9,7 @@ func _update() -> void:
 	pass
 
 
-func _physics_update(delta: float) -> void:
+func _physics_update(_delta: float) -> void:
 	pass
 	
 

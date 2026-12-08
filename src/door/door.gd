@@ -29,7 +29,7 @@ func try_unlock() -> void:
 	if showing_locked:
 		return
 	
-	var has_key := (req_key == 1 and Global.has_first_key) or (req_key == 2 and Global.has_second_key)
+	var has_key : bool = (req_key == 1 and Global.has_first_key) or (req_key == 2 and Global.has_second_key)
 	
 	if has_key:
 		animation_player.play("open")
