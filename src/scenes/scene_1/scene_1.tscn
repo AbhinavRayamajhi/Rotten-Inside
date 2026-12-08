@@ -21,6 +21,9 @@ size = Vector2(158, 92.625)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lpx4o"]
 size = Vector2(604, 92.625)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8q7f3"]
+size = Vector2(319.5, 82.5)
+
 [node name="Scene1" type="Node2D" unique_id=536061306]
 script = ExtResource("1_i0n62")
 
@@ -98,6 +101,14 @@ collision_mask = 2
 position = Vector2(1806, -79)
 shape = SubResource("RectangleShape2D_lpx4o")
 
+[node name="WallSlideJump" type="Area2D" parent="TutorialPrompts" unique_id=1537059709]
+collision_layer = 128
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialPrompts/WallSlideJump" unique_id=1506102875]
+position = Vector2(2656, -73)
+shape = SubResource("RectangleShape2D_8q7f3")
+
 [connection signal="body_entered" from="TutorialPrompts/WalkJump" to="." method="_on_walk_jump_body_entered"]
 [connection signal="body_exited" from="TutorialPrompts/WalkJump" to="." method="_on_prompt_exited"]
 [connection signal="body_entered" from="TutorialPrompts/DoubleJump" to="." method="_on_double_jump_body_entered"]
@@ -106,3 +117,5 @@ shape = SubResource("RectangleShape2D_lpx4o")
 [connection signal="body_exited" from="TutorialPrompts/Dash" to="." method="_on_prompt_exited"]
 [connection signal="body_entered" from="TutorialPrompts/Punch" to="." method="_on_punch_body_entered"]
 [connection signal="body_exited" from="TutorialPrompts/Punch" to="." method="_on_prompt_exited"]
+[connection signal="body_entered" from="TutorialPrompts/WallSlideJump" to="." method="_on_wall_slide_jump_body_entered"]
+[connection signal="body_exited" from="TutorialPrompts/WallSlideJump" to="." method="_on_prompt_exited"]

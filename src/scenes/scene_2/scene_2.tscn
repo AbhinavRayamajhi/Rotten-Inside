@@ -5,12 +5,10 @@
 [ext_resource type="TileSet" uid="uid://ei1tyvjqi7pi" path="res://src/tiles/bg_tile_set.tres" id="1_gmfj6"]
 [ext_resource type="PackedScene" uid="uid://bcaak6q4yo4dw" path="res://src/transistions/transition.tscn" id="2_88vqn"]
 [ext_resource type="PackedScene" uid="uid://f6mig7or4cal" path="res://src/enemies/melee_robo/melee_robo.tscn" id="3_yjted"]
+[ext_resource type="PackedScene" uid="uid://0jphd7votmxv" path="res://src/door/door.tscn" id="6_ehm8s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_88vqn"]
 size = Vector2(1504, 1347)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yjted"]
-size = Vector2(319.5, 82.5)
 
 [node name="Scene2" type="Node2D" unique_id=1875780252]
 script = ExtResource("1_13hwr")
@@ -76,15 +74,6 @@ monitorable = false
 position = Vector2(752, -671.5)
 shape = SubResource("RectangleShape2D_88vqn")
 
-[node name="TutorialPrompts" type="Node" parent="." unique_id=1371441701]
-
-[node name="WallSlideJump" type="Area2D" parent="TutorialPrompts" unique_id=1947451774]
-collision_layer = 128
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialPrompts/WallSlideJump" unique_id=1238533141]
-position = Vector2(163, -425)
-shape = SubResource("RectangleShape2D_yjted")
-
-[connection signal="body_entered" from="TutorialPrompts/WallSlideJump" to="." method="_on_wall_slide_jump_body_entered"]
-[connection signal="body_exited" from="TutorialPrompts/WallSlideJump" to="." method="_on_prompt_exited"]
+[node name="Door" parent="." unique_id=1974687645 instance=ExtResource("6_ehm8s")]
+position = Vector2(1373, -129)
+req_key = 1

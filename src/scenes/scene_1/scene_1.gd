@@ -36,3 +36,8 @@ func _on_dash_body_entered(body: Node2D) -> void:
 func _on_punch_body_entered(body: Node2D) -> void:
 	if body is Player:
 		Events.tutorial_triggered.emit("Punch : Left Mouse Button/\nEnter", true)
+
+
+func _on_wall_slide_jump_body_entered(body: Node2D) -> void:
+	if body is Player:
+		Events.tutorial_triggered.emit("Fall towards wall\nto WallSlide\nJump + WallSlide = WallJump", true)
