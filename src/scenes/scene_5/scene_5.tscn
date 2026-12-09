@@ -30,7 +30,7 @@ position = Vector2(-83, 1460)
 [node name="RangedRobo" parent="Spawns" unique_id=311991424 instance=ExtResource("3_fjviu")]
 position = Vector2(255, 927)
 
-[node name="Key" parent="Spawns" unique_id=1442513452 instance=ExtResource("4_erhcn")]
+[node name="Key" parent="." unique_id=1442513452 instance=ExtResource("4_erhcn")]
 position = Vector2(722, 551)
 key_number = 1
 

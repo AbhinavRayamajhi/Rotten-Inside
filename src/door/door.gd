@@ -1,11 +1,22 @@
 extends StaticBody2D
 
 @export var req_key : int 
+@export var door_id : int
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var player_near : bool = false
 var showing_locked : bool = false
+
+
+func _ready() -> void:
+	if Global.doors_opened.has(door_id):
+		queue_free()
+
+
+func _process(delta: float) -> void:
+	if player_near and Input.is_action_just_pressed("interact"):
+		try_unlock()
 
 
 func _on_interact_area_body_entered(body: Node2D) -> void:
@@ -20,11 +31,6 @@ func _on_interact_area_body_exited(body: Node2D) -> void:
 		player_near = false
 
 
-func _process(delta: float) -> void:
-	if player_near and Input.is_action_just_pressed("interact"):
-		try_unlock()
-
-
 func try_unlock() -> void:
 	if showing_locked:
 		return
@@ -32,6 +38,7 @@ func try_unlock() -> void:
 	var has_key : bool = (req_key == 1 and Global.has_first_key) or (req_key == 2 and Global.has_second_key)
 	
 	if has_key:
+		Global.doors_opened.append(door_id)
 		animation_player.play("open")
 		AudioManager.play_ui(preload("res://src/door/door_opened.mp3"))
 		await animation_player.animation_finished

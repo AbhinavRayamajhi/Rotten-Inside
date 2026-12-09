@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dlf6vs2hf8dh3" path="res://src/enemies/melee_robo/states/state_manager.gd" id="1_4dcrk"]
 [ext_resource type="Script" uid="uid://d1vpkfp85x2q8" path="res://src/enemies/melee_robo/melee_robo.gd" id="1_7bf7t"]
-[ext_resource type="Texture2D" uid="uid://cgn0t1yvrys4" path="res://src/enemies/melee_robo/sprites/Hurt.png" id="2_d5gcw"]
+[ext_resource type="Texture2D" uid="uid://d0dg3pqldv621" path="res://src/enemies/melee_robo/sprites/Walk.png" id="2_1xbue"]
 [ext_resource type="Script" uid="uid://bocarqdd8nwjd" path="res://src/enemies/melee_robo/states/idle.gd" id="2_t6cqc"]
 [ext_resource type="Script" uid="uid://dkrw3lw1cpx87" path="res://src/enemies/melee_robo/damage.gd" id="3_g8wij"]
 [ext_resource type="AudioStream" uid="uid://b2pqixe7vjlv8" path="res://src/audio/enemies/explode.mp3" id="4_g8wij"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://ckhnkh1kc7gbw" path="res://src/enemies/melee_robo/states/attack.gd" id="6_d5gcw"]
 [ext_resource type="AudioStream" uid="uid://dp70famoirv0h" path="res://src/audio/enemies/walk.mp3" id="7_jf88r"]
 [ext_resource type="Script" uid="uid://vf6fxv4k5gxb" path="res://src/enemies/melee_robo/states/hurt.gd" id="8_asjuk"]
+[ext_resource type="Script" uid="uid://dgo5vat8hthq5" path="res://src/enemies/melee_robo/states/charge.gd" id="13_1xbue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khnel"]
 size = Vector2(129, 70)
@@ -105,6 +106,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_g8wij"]
 resource_name = "attack_1"
+length = 0.73333335
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -112,7 +114,7 @@ tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.70000005, 0.8000001),
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [Rect2(0, 0, 220, 256), Rect2(256, 0, 220, 256), Rect2(512, 0, 220, 256), Rect2(768, 0, 220, 256)]
@@ -124,7 +126,7 @@ tracks/1/path = NodePath("Pivot/AttackHitBox:monitorable")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.70000005, 0.8000001),
+"times": PackedFloat32Array(0.43333334, 0.6666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -142,6 +144,52 @@ tracks/2/keys = {
 "args": [ExtResource("4_j5wiv")],
 "method": &"play_sound"
 }]
+}
+
+[sub_resource type="Animation" id="Animation_1xbue"]
+resource_name = "charge"
+length = 0.4
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.10000001, 0.15, 0.2, 0.25, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 256, 256), Rect2(256, 0, 256, 256), Rect2(512, 0, 256, 256), Rect2(768, 0, 256, 256), Rect2(1024, 0, 256, 256), Rect2(1280, 0, 256, 256), Rect2(1536, 0, 256, 256), Rect2(1792, 0, 256, 256)]
+}
+
+[sub_resource type="Animation" id="Animation_38lrx"]
+resource_name = "charge_up"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333337),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(256, 0, 256, 256), Rect2(512, 0, 256, 256)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HurtBox:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_j5wiv"]
@@ -239,7 +287,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_asjuk"]
 resource_name = "hurt"
-length = 0.75
+length = 0.7
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -277,6 +325,18 @@ tracks/2/keys = {
 "args": [ExtResource("5_asjuk")],
 "method": &"play_sound"
 }]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HurtBox:monitoring")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_s767u"]
@@ -330,6 +390,8 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_t6cqc"),
 &"attack_1": SubResource("Animation_g8wij"),
+&"charge": SubResource("Animation_1xbue"),
+&"charge_up": SubResource("Animation_38lrx"),
 &"death": SubResource("Animation_j5wiv"),
 &"hurt": SubResource("Animation_asjuk"),
 &"idle": SubResource("Animation_s767u"),
@@ -359,18 +421,19 @@ color = Color(4.415934, 4.415934, 4.415934, 1)
 [node name="MeleeRobo" type="CharacterBody2D" unique_id=490521445 node_paths=PackedStringArray("sprite_2d", "animation_player", "detection_ray", "state_manager", "sfx")]
 collision_layer = 16
 script = ExtResource("1_7bf7t")
+charge_distance = 900.0
 sprite_2d = NodePath("Pivot/Sprite2D")
 animation_player = NodePath("AnimationPlayer")
 detection_ray = NodePath("DetectionRay")
 state_manager = NodePath("StateManager")
 sfx = NodePath("SFX")
-detection_range = 500.0
+detection_range = 600.0
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1945630863]
 
 [node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1259132812]
 position = Vector2(0, -51)
-texture = ExtResource("2_d5gcw")
+texture = ExtResource("2_1xbue")
 region_enabled = true
 region_rect = Rect2(0, 0, 256, 256)
 region_filter_clip_enabled = true
@@ -422,22 +485,31 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_d5gcw")
 
-[node name="StateManager" type="Node2D" parent="." unique_id=2124382809 node_paths=PackedStringArray("entity", "current_state")]
+[node name="StateManager" type="Node" parent="." unique_id=348515706 node_paths=PackedStringArray("entity", "current_state")]
 script = ExtResource("1_4dcrk")
 entity = NodePath("..")
 current_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://ck6iwgh0yuky2"
 
-[node name="Idle" type="Node2D" parent="StateManager" unique_id=1314804073]
+[node name="Idle" type="Node" parent="StateManager" unique_id=696774920]
 script = ExtResource("2_t6cqc")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
 
-[node name="Chase" type="Node2D" parent="StateManager" unique_id=243034237]
+[node name="Chase" type="Node" parent="StateManager" unique_id=1259851787]
 script = ExtResource("6_24vg6")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
 
-[node name="Attack1" type="Node2D" parent="StateManager" unique_id=1070925447]
+[node name="Attack1" type="Node" parent="StateManager" unique_id=1955703428]
 script = ExtResource("6_d5gcw")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
 
-[node name="Hurt" type="Node2D" parent="StateManager" unique_id=418538625]
+[node name="Hurt" type="Node" parent="StateManager" unique_id=1940948471]
 script = ExtResource("8_asjuk")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
+
+[node name="Charge" type="Node" parent="StateManager" unique_id=720109865]
+script = ExtResource("13_1xbue")
+metadata/_custom_type_script = "uid://ctis4npke0thu"
 
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1787242438]
 bus = &"SFX"

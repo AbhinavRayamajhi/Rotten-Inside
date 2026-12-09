@@ -13,7 +13,9 @@ func _enter() -> void:
 		entity.animation_player.play("death")
 		await entity.animation_player.animation_finished
 		entity.queue_free()
-
+	
+	await entity.animation_player.animation_finished
+	change_state.emit(&"charge")
 
 func _physics_update(delta: float) -> void:
 	entity.apply_gravity(delta);

@@ -1,10 +1,12 @@
 extends Enemy
 
 @onready var pivot: Node2D = $Pivot
+@onready var attack_hit_box: Area2D = $Pivot/AttackHitBox
+@onready var hurt_box: Area2D = $HurtBox
 
 @export var speed : float = 300.0
 @export var attack_range : float = 60.0
-@onready var attack_hit_box: Area2D = $Pivot/AttackHitBox
+@export var charge_distance : float = 30.0
 
 
 func _physics_process(_delta: float) -> void:

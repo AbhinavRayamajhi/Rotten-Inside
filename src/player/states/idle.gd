@@ -10,6 +10,7 @@ func _update() -> void:
 
 
 func _physics_update(delta: float) -> void:
+	
 	entity.apply_gravity(delta, Enums.Gravity.REGULAR)
 	entity.velocity.x = move_toward(entity.velocity.x, 0, Constants.DECELERATION * delta);
 	

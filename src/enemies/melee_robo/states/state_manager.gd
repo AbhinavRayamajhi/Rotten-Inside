@@ -7,10 +7,10 @@ func _ready() -> void:
 
 func _on_animation_finished(anim_name: StringName) -> void:
 	
-	if anim_name != &"attack_1" and anim_name != &"hurt":
+	if anim_name != &"attack_1":
 		return
 	
-	if current_state.name != "Attack1" and current_state.name != "Hurt":
+	if current_state.name != "Attack1":
 		return
 	
 	if entity.can_see_player():

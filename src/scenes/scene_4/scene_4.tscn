@@ -59,10 +59,16 @@ shape = SubResource("RectangleShape2D_t5hcw")
 [node name="Door" parent="." unique_id=1974687645 instance=ExtResource("5_viro3")]
 position = Vector2(-452, 448)
 req_key = 2
+door_id = 1
 
 [node name="Door2" parent="." unique_id=1623382475 instance=ExtResource("5_viro3")]
 position = Vector2(314, 447)
 req_key = 1
+door_id = 2
+
+[node name="Key" parent="." unique_id=1442513452 instance=ExtResource("8_ji3x4")]
+position = Vector2(2069, 2054)
+key_number = 2
 
 [node name="Enemies" type="Node" parent="." unique_id=1657968601]
 
@@ -89,9 +95,5 @@ position = Vector2(120, 2023)
 
 [node name="MeleeRobo4" parent="Enemies" unique_id=2034703435 instance=ExtResource("3_t5hcw")]
 position = Vector2(3713, 2020)
-
-[node name="Key" parent="." unique_id=1442513452 instance=ExtResource("8_ji3x4")]
-position = Vector2(2069, 2054)
-key_number = 2
 
 [connection signal="body_entered" from="Transitions/End" to="." method="_on_end_body_entered"]
