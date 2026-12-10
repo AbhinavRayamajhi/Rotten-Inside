@@ -24,6 +24,12 @@ func _physics_update(delta: float) -> void:
 		change_state.emit(&"dash")
 		return
 	
+	# Laser Attack
+	if Input.is_action_just_pressed("laser_attack"):
+		if entity.current_mode == Enums.Mode.MELEE:
+			change_state.emit(&"rangedattack")
+		return
+	
 	# Attack
 	if Input.is_action_just_pressed("attack"):
 		if entity.current_mode == Enums.Mode.MELEE:

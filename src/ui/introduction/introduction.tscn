@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dshc226rjayj7"]
+
+[ext_resource type="Script" uid="uid://dlr0ih2whqhtt" path="res://src/ui/introduction/introduction.gd" id="1_t560m"]
+[ext_resource type="FontFile" uid="uid://cy6i7gacih376" path="res://src/ui/fonts/HemiHead-Bold.otf" id="2_7i8ks"]
+[ext_resource type="FontFile" uid="uid://chyyr062io0ye" path="res://src/ui/fonts/HemiHead-BoldItalic.otf" id="3_c64qc"]
+
+[node name="Introduction" type="Control" unique_id=685190466]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t560m")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1899958412]
+modulate = Color(0.0627451, 0.07450981, 0.08627451, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=252486190]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=41740990]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=403359864]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8980392, 0.8980392, 1)
+theme_override_font_sizes/font_size = 48
+text = "PLANET 773SE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=45600922]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6371925, 0.0087557295, 0.009338617, 1)
+text = "BIOLOGICAL RESEARCH FACILITY - CRISIS IMMINENT"
+horizontal_alignment = 1
+
+[node name="IntroText" type="RichTextLabel" parent="CenterContainer/VBoxContainer" unique_id=2119859955]
+custom_minimum_size = Vector2(800, 280)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.76862746, 0.78431374, 0.8, 1)
+theme_override_fonts/normal_font = ExtResource("2_7i8ks")
+theme_override_fonts/italics_font = ExtResource("3_c64qc")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/italics_font_size = 22
+bbcode_enabled = true
+text = "You have been sentenced to [i][color=a20202]death[/color][/i]. The judge has given you leniency for your past contributions to the empire.
+
+Your destination: [i][color=a20202]Planet 773SE. [/color][/i]
+Your assignment: [i][color=a20202]Eliminate the main fungal infestation that has overrrun the facility.[/color][/i]
+
+Highly suspected that the fungal organism has taken over the defense robots. Infestation spreading fast. Caution is advised.  Eliminate or avoid the machines, find the keys and reach the facility core.
+"
+scroll_active = false
+
+[node name="Continue" type="Button" parent="CenterContainer/VBoxContainer" unique_id=153564512]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "CONTINUE"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]

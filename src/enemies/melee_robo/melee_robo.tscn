@@ -427,7 +427,7 @@ animation_player = NodePath("AnimationPlayer")
 detection_ray = NodePath("DetectionRay")
 state_manager = NodePath("StateManager")
 sfx = NodePath("SFX")
-detection_range = 600.0
+detection_range = 700.0
 
 [node name="Pivot" type="Node2D" parent="." unique_id=1945630863]
 

@@ -4,3 +4,8 @@ var has_first_key = false;
 var has_second_key = false;
 
 var doors_opened : Array[int] = []
+
+func reset_game() -> void :
+	has_first_key = false;
+	has_second_key = false;
+	doors_opened.clear()

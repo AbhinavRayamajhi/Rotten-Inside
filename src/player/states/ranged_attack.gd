@@ -13,7 +13,7 @@ func _physics_update(delta: float) -> void:
 	if entity.laser_firing:
 		return
 	
-	if Input.is_action_pressed("attack"):
+	if Input.is_action_pressed("laser_attack"):
 		mouse_aim();
 	else:
 		entity.laser_tracking = false;
@@ -23,12 +23,14 @@ func _physics_update(delta: float) -> void:
 		await entity.animation_player.animation_finished
 		change_state.emit(&"idle")
 
+
 func _exit() -> void:
 	entity.laser_tracking = false;
 	entity.laser_firing = false;
 	entity.laser_hit_box.set_deferred(&"monitorable", false)
 	entity.laser_ray.queue_redraw()
 	entity.stop_sound()
+
 
 func mouse_aim() -> void:
 	var mouse_pos = entity.get_global_mouse_position()
