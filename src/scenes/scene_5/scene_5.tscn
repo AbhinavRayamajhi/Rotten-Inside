@@ -11,7 +11,7 @@
 size = Vector2(1407.5, 1546)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erhcn"]
-size = Vector2(352, 1155)
+size = Vector2(352, 759)
 
 [node name="Scene5" type="Node2D" unique_id=2006998429]
 script = ExtResource("1_tq7t7")
@@ -70,7 +70,7 @@ collision_layer = 128
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialPrompts/Ranged" unique_id=104729888]
-position = Vector2(946, 958.5)
+position = Vector2(946, 1156.5)
 shape = SubResource("RectangleShape2D_erhcn")
 
 [connection signal="body_entered" from="TutorialPrompts/Ranged" to="." method="_on_ranged_body_entered"]

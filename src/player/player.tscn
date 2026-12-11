@@ -1652,7 +1652,7 @@ region_rect = Rect2(0, 0, 486, 388)
 
 [node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=1886087943]
 emitting = false
-amount = 50
+amount = 10
 lifetime = 0.6
 one_shot = true
 explosiveness = 1.0

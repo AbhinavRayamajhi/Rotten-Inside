@@ -525,7 +525,7 @@ target_position = Vector2(117, 0)
 
 [node name="DeathBurst" type="GPUParticles2D" parent="." unique_id=1169687541]
 emitting = false
-amount = 50
+amount = 10
 lifetime = 0.6
 one_shot = true
 explosiveness = 1.0

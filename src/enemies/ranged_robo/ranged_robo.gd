@@ -18,6 +18,6 @@ func _physics_process(delta: float) -> void:
 	tracking_timer -= delta
 
 
-func _on_hurt_box_area_entered(area: Area2D) -> void:
+func _on_hurt_box_area_entered(_area: Area2D) -> void:
 	lose_health(player.current_stats.damage)
 	state_manager.current_state.change_state.emit(&"hurt")

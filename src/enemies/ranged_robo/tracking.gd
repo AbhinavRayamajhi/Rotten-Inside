@@ -9,7 +9,7 @@ func _update() -> void:
 	entity.animation_player.play("tracking")
 
 
-func _physics_update(delta: float) -> void:
+func _physics_update(_delta: float) -> void:
 	if entity.tracking_timer <= 0:
 		change_state.emit(&"attack1")
 	

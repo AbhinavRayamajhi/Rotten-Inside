@@ -14,7 +14,7 @@ func _ready() -> void:
 		queue_free()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if player_near and Input.is_action_just_pressed("interact"):
 		try_unlock()
 
