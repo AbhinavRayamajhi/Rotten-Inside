@@ -22,9 +22,9 @@ buses/default_bus_layout="uid://c4mvxemlesgwg"
 [autoload]
 
 Events="*uid://br730a2eggo41"
-AudioManager="*uid://clduw4ujn26p0"
 Global="*uid://b2p7kddhtjryx"
 Loading="*uid://css1pc2rnn60i"
+AudioManager="*uid://clduw4ujn26p0"
 
 [display]
 
