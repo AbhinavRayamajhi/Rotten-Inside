@@ -31,6 +31,7 @@ Loading="*uid://css1pc2rnn60i"
 window/size/viewport_width=1500
 window/size/viewport_height=840
 window/stretch/mode="viewport"
+window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
 
 [gui]

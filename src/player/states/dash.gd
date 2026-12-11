@@ -28,4 +28,4 @@ func _physics_update(delta: float) -> void:
 
 
 func _exit() -> void:
-	entity.stop_sound()
+	entity.dash.visible = false

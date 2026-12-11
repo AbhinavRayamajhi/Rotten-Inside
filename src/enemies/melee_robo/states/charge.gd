@@ -35,3 +35,4 @@ func _physics_update(delta: float) -> void:
 func _exit() -> void:
 	entity.velocity.x = 0
 	entity.hurt_box.set_deferred(&"monitoring", true)
+	entity.contact_hit_box.set_deferred(&"monitorable", true)

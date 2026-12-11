@@ -58,6 +58,7 @@ func load_room(path : String, spawn : String) -> void:
 	await Loading.fade_in()
 	
 	player.state_manager.on_state_change(&"idle")
+	player.animation_player.play("RESET") # Reset any effects visible
 	changing_room = false
 
 

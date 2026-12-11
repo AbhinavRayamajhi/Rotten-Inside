@@ -25,7 +25,7 @@ func _physics_update(delta: float) -> void:
 		return
 	
 	# Laser Attack
-	if Input.is_action_just_pressed("laser_attack"):
+	if Global.player_laser_available && Input.is_action_just_pressed("laser_attack"):
 		if entity.current_mode == Enums.Mode.MELEE:
 			change_state.emit(&"rangedattack")
 		return
@@ -44,7 +44,3 @@ func _physics_update(delta: float) -> void:
 	# Fall
 	if not entity.is_on_floor():
 		change_state.emit(&"fall")
-
-
-func _exit() -> void:
-	entity.stop_sound()

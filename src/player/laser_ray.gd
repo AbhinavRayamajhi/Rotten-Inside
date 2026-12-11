@@ -17,7 +17,7 @@ func _draw() -> void:
 
 func change_hitbox_to_laser(hitbox_area : Area2D, hitbox_shape :CollisionShape2D) -> void:
 	# Stretch the ray from the player's last tracked angle all the way to max range
-	target_position = target_position.normalized() * entity.detection_range
+	target_position = entity.get_local_mouse_position()
 	force_raycast_update()
 	
 	hitbox_area.rotation = target_position.angle()

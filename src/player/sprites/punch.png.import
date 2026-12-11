@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbrmshfkptkvn"
-path="res://.godot/imported/punch.png-233c7f24a8087574053bf5d2628eba06.ctex"
+path="res://.godot/imported/punch.png-62770e4de7d1b99f8c8cd78e41918a10.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/player/punch.png"
-dest_files=["res://.godot/imported/punch.png-233c7f24a8087574053bf5d2628eba06.ctex"]
+source_file="res://src/player/sprites/punch.png"
+dest_files=["res://.godot/imported/punch.png-62770e4de7d1b99f8c8cd78e41918a10.ctex"]
 
 [params]
 

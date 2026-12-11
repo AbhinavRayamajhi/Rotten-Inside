@@ -4,7 +4,7 @@ extends State
 func _enter() -> void:
 	entity.velocity.x = 0
 	entity.animation_player.play("laser_charge")
-	entity.laser_tracking = true;
+	entity.laser_tracking = true
 
 
 func _physics_update(delta: float) -> void:
@@ -16,8 +16,9 @@ func _physics_update(delta: float) -> void:
 	if Input.is_action_pressed("laser_attack"):
 		mouse_aim();
 	else:
-		entity.laser_tracking = false;
-		entity.laser_firing = true;
+		entity.laser_tracking = false
+		entity.laser_firing = true
+		entity.laser_ray.change_hitbox_to_laser(entity.laser_hit_box, entity.laser_collision)
 		#set_laser_to_mouse();
 		entity.animation_player.play("laser_release")
 		await entity.animation_player.animation_finished
@@ -25,8 +26,10 @@ func _physics_update(delta: float) -> void:
 
 
 func _exit() -> void:
-	entity.laser_tracking = false;
-	entity.laser_firing = false;
+	entity.laser_tracking = false
+	entity.laser_firing = false
+	entity.laser_line.visible = false
+	entity.aura.visible = false
 	entity.laser_hit_box.set_deferred(&"monitorable", false)
 	entity.laser_ray.queue_redraw()
 	entity.stop_sound()

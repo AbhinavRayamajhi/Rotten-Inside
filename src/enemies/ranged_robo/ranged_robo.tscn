@@ -325,12 +325,12 @@ size = Vector2(62, 57)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khnel"]
 
-[sub_resource type="Gradient" id="Gradient_8bolh"]
+[sub_resource type="Gradient" id="Gradient_pv268"]
 offsets = PackedFloat32Array(0, 0.12871288, 0.5049505, 0.8613861, 1)
 colors = PackedColorArray(0, 1, 1, 0, 0.54901963, 1, 1, 0.54901963, 1, 1, 1, 1, 0.54901963, 0.7529412, 0.7529412, 0.54901963, 0, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_0t45b"]
-gradient = SubResource("Gradient_8bolh")
+gradient = SubResource("Gradient_pv268")
 fill_from = Vector2(0.5, 0)
 fill_to = Vector2(0.5, 1)
 
@@ -356,6 +356,7 @@ state_manager = NodePath("StateManager")
 sfx = NodePath("SFX")
 health = 600
 knockback_force = 1000.0
+detection_range = 900.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1250711]
 texture = ExtResource("2_qw1di")

@@ -12,7 +12,12 @@ class_name Player
 @onready var hit_box: Area2D = $Pivot/HitBox
 
 @onready var laser_hit_box: Area2D = $LaserHitBox
+@onready var laser_collision: CollisionShape2D = $LaserHitBox/LaserCollision
+@onready var laser_line: Line2D = $LaserHitBox/LaserLine
 @onready var laser_ray: RayCast2D = $LaserRay
+
+@onready var aura: AnimatedSprite2D = $Pivot/Aura
+@onready var dash: AnimatedSprite2D = $Pivot/Dash
 
 @onready var sfx: AudioStreamPlayer2D = $SFX
 
